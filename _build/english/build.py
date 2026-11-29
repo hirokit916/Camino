@@ -39,8 +39,7 @@ TABS = [('features/', '特長'), ('lessons/', 'レッスン'), ('price/', '料�
 LEGAL = [('company/', '運営者情報'), ('terms/', '利用規約'), ('privacy/', 'プライバシーポリシー'),
          ('tokushoho/', '特定商取引法に基づく表記')]
 FONTS = ('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600'
-         '&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400'
-         '&family=Shippori+Mincho:wght@500;600&display=swap')
+         '&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap')
 MAIL = 'hirokit916@gmail.com'
 NAME = '髙島 宏樹'
 
@@ -61,8 +60,8 @@ def u(path=''):
 
 
 def ic(name, size=64, cls=''):
-    c = f' class="{cls}"' if cls else ''
-    return f'<img{c} src="{u("assets/icons/")}{name}.svg" alt="" width="{size}" height="{size}">'
+    # the pages no longer show icons; kept so the content tables stay unchanged
+    return ''
 
 
 FINAL = re.compile(r'。(?=\s*(?:</(?:p|li|h[1-6]|dd|dt|figcaption|summary|blockquote)>|<br))')
@@ -151,7 +150,7 @@ def page(path, title, desc, body, active=None, crumb=None, js=False, ld=None):
 <body>
 {clip}<a class="skip" href="#main">本文へ移動</a>
 <header class="top"><div class="wrap">
- <a class="brand" href="{u()}" aria-label="Camino English ホーム"><img src="{u('assets/img/mark.png')}" alt="" width="44" height="44"><span class="bt"><b>CAMINO</b><small>ENGLISH</small></span></a>
+ <a class="brand" href="{u()}" aria-label="Camino English ホーム"><img src="{u('assets/img/mark.png')}" alt="" width="44" height="44"><span class="bt"><b>CAMINO</b><small>English</small></span></a>
  <nav class="nav" id="nav" aria-label="メニュー">{tabs}<a class="btn btn-solid nav-cta" href="{u('contact/')}">無料カウンセリングに申し込む</a></nav>
  <a class="btn btn-solid sm hd-cta" href="{u('contact/')}">無料カウンセリング</a>
  <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -161,7 +160,7 @@ def page(path, title, desc, body, active=None, crumb=None, js=False, ld=None):
 </main>
 <footer class="foot"><div class="wrap">
  <div>
-  <a class="brand" href="{u()}" aria-label="Camino English ホーム"><img src="{u('assets/img/mark.png')}" alt="" width="40" height="40" loading="lazy"><span class="bt"><b>CAMINO</b><small>ENGLISH</small></span></a>
+  <a class="brand" href="{u()}" aria-label="Camino English ホーム"><img src="{u('assets/img/mark.png')}" alt="" width="40" height="40" loading="lazy"><span class="bt"><b>CAMINO</b><small>English</small></span></a>
   <p class="ft-tag">オンライン・マンツーマン英会話<br>レッスン時間　平日 9:00〜17:00</p>
  </div>
  <div class="ft-nav">
@@ -181,19 +180,15 @@ def page(path, title, desc, body, active=None, crumb=None, js=False, ld=None):
 
 
 def phead(h1, lead='', label=''):
-    lb = f'<p class="label">{label}</p>' if label else ''
     ld = f'<p class="lead">{lead}</p>' if lead else ''
-    return f'<section class="phead"><div class="wrap">{{CRUMB}}{lb}<h1>{h1}</h1>{ld}</div></section>'
+    return f'<section class="phead"><div class="wrap">{{CRUMB}}<h1>{h1}</h1>{ld}</div></section>'
 
 
 def closing():
-    return f'''<section class="closing"><div class="wrap"><div class="cl">
- <div>
-  <p class="cl-en" lang="en">In your own words.</p>
-  <p class="cl-ja">自分の言葉で、伝える英語を</p>
-  <p class="cl-t">無料カウンセリング（30分・オンライン）で、英語を使いたい場面や今のお悩みをお聞かせください。無理な勧誘はいたしません</p>
- </div>
- <a class="btn btn-white" href="{u('contact/')}">無料カウンセリングに申し込む</a>
+    return f'''<section class="closing"><div class="wrap"><div class="in">
+ <h2>まずは30分、無料カウンセリングで</h2>
+ <p>英語を使いたい場面と、今のお悩みをお聞かせください。オンラインで、進め方とプランをご提案します。無理な勧誘はいたしません</p>
+ <a class="btn" href="{u('contact/')}">無料カウンセリングに申し込む</a>
 </div></div></section>'''
 
 
@@ -206,18 +201,16 @@ PLANS = [
 ]
 
 
-def plan_cards():
-    out = []
+def plan_table(action=True):
+    rows = ''
     for key, name, pace, amt, per, unit, who, rec in PLANS:
-        tag = '<span class="tag">おすすめ</span>' if rec else ''
-        out.append(f'''<li class="plan{' rec' if rec else ''}">{tag}
-  <h3>{name}</h3><p class="pace">{pace}</p>
-  <p class="price"><b>¥{amt}</b><small>/ {per}（税込）</small></p>
-  <p class="unit">{unit}</p>
-  <p class="desc">{who}</p>
-  <a class="btn {'btn-solid' if rec else 'btn-line'} sm go" href="{u('contact/')}?plan={key}">このプランで相談する</a>
- </li>''')
-    return '<ul class="plans">' + ''.join(out) + '</ul>'
+        each = amt if key == 'single' else unit.replace('1回あたり ', '').replace('円', '')
+        go = f'<td class="go"><a href="{u('contact/')}?plan={key}">このプランで相談する</a></td>' if action else ''
+        rows += (f'<tr><th scope="row">{name}<span>{pace}</span></th>'
+                 f'<td class="amt">{amt}<small>円 / {per}</small></td><td class="each">{each}<small>円</small></td>{go}</tr>')
+    head = '<th></th>' if action else ''
+    return (f'<div class="ptab-wrap"><table class="ptab"><thead><tr><th scope="col">プラン</th><th scope="col">料金（税込）</th>'
+            f'<th scope="col">1回あたり</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
 
 
 FEATS = [
@@ -296,137 +289,78 @@ FACTS = f'''<dl class="facts">
 <p class="note facts-note">※記載の企業名は、講師個人の職務経歴を示すものです</p>'''
 
 # ------------------------------------------------------------------ home
-hf = ''.join(f'<li>{ic(i, 40)}<span>{t}</span></li>' for i, t in [
-    ('clock50', '1回50分・<br>6,000円（税込）'), ('entry0', '入会金・<br>教材費0円'), ('daytime', '平日<br>9:00〜17:00')])
-
-SERVICES = [('lessons/#meeting', '会議・プレゼンテーション', 'Meetings &amp; Presentations'),
-            ('lessons/#interview', '英語面接', 'Job Interviews'),
-            ('lessons/#networking', '雑談・会食・ネットワーキング', 'Small Talk &amp; Networking'),
+SERVICES = [('lessons/#meeting', '会議・プレゼンテーション', 'Meetings &amp; presentations'),
+            ('lessons/#interview', '英語面接', 'Job interviews'),
+            ('lessons/#networking', '雑談・会食・ネットワーキング', 'Small talk &amp; networking'),
             ('features/#pron', '発音・アクセント', 'Pronunciation'),
-            ('lessons/#travel', '旅行・日常会話', 'Travel &amp; Everyday English'),
-            ('lessons/#exam', '資格試験のスピーキング', 'Speaking Tests')]
-svc = ''.join(f'<li><a href="{u(h)}"><b>{j}</b><span lang="en">{e}</span></a></li>' for h, j, e in SERVICES)
+            ('lessons/#travel', '旅行・日常会話', 'Travel &amp; everyday English'),
+            ('lessons/#exam', '資格試験のスピーキング', 'Speaking tests')]
+svc = ''.join(f'<li><a href="{u(h)}"><span class="ja">{j}</span><span class="en" lang="en">{e}</span></a></li>' for h, j, e in SERVICES)
 
-worries = [('talk', '会議で意見を求められると、|言いたいことが|すぐに英語で出てこない'),
-           ('alert', '丁寧に言ったつもりが、|相手に強く|伝わっていないか不安'),
-           ('wave', '自分の発音やアクセントが、|きちんと伝わっているのか|わからない'),
-           ('cup', '海外の同僚や取引先との雑談が、|あいさつだけで|終わってしまう')]
-wl = ''.join(f'<li><span class="ic">{line(i)}</span><p>{t}</p></li>' for i, t in worries)
-
-PILLAR_EX = {'nuance': '<span lang="en">“Can you…?”</span> と <span lang="en">“Could you…?”</span>、印象はどう違う？',
-             'pron': '<span lang="en">right / light</span>、<span lang="en">think / sink</span>',
-             'culture': '褒められたら、<span lang="en">“Thank you.”</span> と受け止めるのが自然',
-             'business': '結論から話す、理由を添える、意見を確認する'}
 PILLAR_T = {'nuance': 'ニュアンス', 'pron': '発音', 'culture': '文化の違い', 'business': 'ビジネスの場面'}
-pil = ''.join(f'<li>{ic(i, 64)}<h3>{PILLAR_T[k]}</h3><p>{h}</p><p class="pex">{PILLAR_EX[k]}</p></li>'
-              for k, i, t, h, _, _ in FEATS if k in PILLAR_EX)
+PILLAR_EX = {'nuance': 'Can you…? / Could you…?',
+             'pron': 'right / light, think / sink',
+             'culture': '“Thank you.”',
+             'business': 'The short answer is yes.'}
+PILLAR_EXJ = {'nuance': '頼み方ひとつで、印象が変わる', 'pron': '日本語にない音の違い',
+              'culture': '褒められたら、否定せずに受け止める', 'business': '結論から話す'}
+pil = ''.join(f'<li><h3>{PILLAR_T[k]}</h3><p>{h}</p><p class="pair"><span class="en" lang="en">{PILLAR_EX[k]}</span><span class="ja">{PILLAR_EXJ[k]}</span></p></li>'
+              for k, i, t, h, _, _ in FEATS if k in PILLAR_T)
 
-practice = [('intent', '質問の意図を確かめる', 'Just to clarify, are you asking about the timeline or the budget?'),
-            ('organize', '考えを整理して伝える', 'There are two reasons for this. First, …'),
-            ('adapt', '相手の反応に合わせて、|言い方を変える', 'Let me put it another way.')]
-pl = ''.join(f'<li>{ic(i)}<div><b>{t}</b><span lang="en">“{e}”</span></div></li>' for i, t, e in practice)
-
-who = [('remote', '在宅勤務の方', '会議の合間や昼休みに'),
-       ('parent', '子育て中の方', 'お子さまの登校・登園中に'),
-       ('owner', '経営者・フリーランスの方', '予定を調整しやすい日中に'),
-       ('career', '転職活動中・育休中の方', '次のキャリアに向けた準備に'),
-       ('calendar', 'シフト勤務の方', '平日のお休みを活用して'),
-       ('travel', '旅行や趣味で使いたい方', '自分のペースで、無理なく')]
-wh = ''.join(f'<li>{ic(i, 48)}<div><b>{t}</b><span>{s}</span></div></li>' for i, t, s in who)
-
-tutor_home = f'''<section class="sec"><div class="wrap tb has-photo">
- <figure class="arch"><div class="ph"><img src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254" loading="lazy"></div></figure>
- <div>
-  <p class="label">講師紹介</p>
-  <h2 class="name">{NAME}</h2><span class="en" lang="en">Hiroki Takashima</span>
-  <p class="role">英語ネイティブの日本人講師</p>
-  <p class="bio">神戸のインターナショナルスクールで育ち、<b>国際バカロレア（IB）</b>を取得。日本語と英語の両方を母語として使い、<b>外資系コンサルティングファーム</b>では英語で仕事をしてきました。日本語話者がどこでつまずくのかを、自分の経験からも理解しています</p>
-  {FACTS}
-  <div class="links"><a class="more" href="{u('tutor/')}">講師について詳しく</a></div>
+home = f'''<section class="hero"><div class="wrap">
+ <h1><span>英語ネイティブで、日本人。</span><span>だから、|つまずく所がわかる</span></h1>
+ <div class="hero-copy">
+  <p class="lead">ニュアンス、発音、文化の違いまで日本語で解説する、社会人のためのオンライン英会話。平日の日中に、1対1で</p>
+  <div class="cta"><a class="btn" href="{u('contact/')}">無料カウンセリングに申し込む</a><a class="tlink" href="{u('price/')}">料金を見る</a></div>
  </div>
-</div></section>'''
-
-home = f'''<section class="hero">
- <div class="hero-field"></div>
- <div class="hero-path" aria-hidden="true"><svg viewBox="0 0 1440 760" preserveAspectRatio="none"><path d="M1440,468 C1322,516 1238,660 1040,702 C862,740 702,708 546,724 C408,738 306,760 196,760"/></svg></div>
- <div class="wrap">
-  <div class="hero-copy">
-   <p class="hero-who">オンライン・マンツーマン英会話<span>平日 9:00〜17:00</span></p>
-   <h1><span>英語ネイティブで、日本人。</span><span>だから、|つまずく所がわかる</span></h1>
-   <p class="lead">ニュアンス、発音、文化の違いまで、日本語で解説。<br>会議や面接など、仕事で使える英語を|オンラインのマンツーマンで</p>
-   <ul class="hf" aria-label="レッスンの概要">{hf}</ul>
-   <div class="cta"><a class="btn btn-solid" href="{u('contact/')}">無料カウンセリングに申し込む</a><a class="btn btn-line" href="{u('price/')}">料金プランを見る</a></div>
-  </div>
-  <figure class="hero-card" aria-label="レッスンで扱う表現の例">
-   <p class="hc-q">「よろしくお願いします」</p>
-   <p class="hc-n">英語には、|ひと言で置き換えられる表現が|ありません。|場面によって言い方を変えます</p>
-   <ul>
-    <li><span>初対面のあいさつで</span><b lang="en">“Great to meet you. I’m looking forward to working with you.”</b></li>
-    <li><span>仕事をお願いするときに</span><b lang="en">“I’d really appreciate your help with this.”</b></li>
-   </ul>
-   <figcaption>こうした日本語と英語の違いを、|レッスンで一つずつ解説します</figcaption>
-  </figure>
- </div>
-</section>
-
-<section class="band" aria-labelledby="svc-h"><div class="wrap svc">
- <div class="svc-head">
-  <h2 id="svc-h">提供しているレッスン</h2>
-  <p>ひとつのテーマに絞ることも、組み合わせることもできます。どのテーマも同じ料金です</p>
-  <a class="more on-dark" href="{u('lessons/')}">レッスン内容を見る</a>
- </div>
- <ul class="svc-list">{svc}</ul>
-</div></section>
-
-<section class="sec mist"><div class="wrap">
- <h2 class="h2 lg">こんなお悩みは|ありませんか？</h2>
- <ul class="worry">{wl}</ul>
+ <figure class="sample">
+  <p class="sample-ja">よろしくお願いします</p>
+  <p class="sample-en" lang="en">Great to meet you. I’m looking forward to working with you.</p>
+  <p class="sample-en" lang="en">I’d really appreciate your help with this.</p>
+  <figcaption>ひと言では訳せない日本語は、場面ごとに言い方を変えます</figcaption>
+ </figure>
 </div></section>
 
 <section class="sec"><div class="wrap">
- <div class="sec-head"><div><h2 class="h2 lg">日本人の感覚と、|ネイティブの英語。|その両方で教えます</h2><p class="lead">英語ネイティブで、日本語も母語。だから、日本語で言いたいことと、英語での伝わり方の違いを説明できます</p></div><a class="more" href="{u('features/')}">特長を詳しく見る</a></div>
+ <div class="head2">
+  <h2>日本語話者がつまずく所を、|日本語で解説します</h2>
+  <p>資料やメールはAIでも整えられる時代です。それでも会議や雑談では、その場で、自分の言葉で伝える必要があります。英語と日本語の両方を母語とする講師が、その練習に付き合います</p>
+ </div>
  <ul class="pillars">{pil}</ul>
+ <p class="sec-link"><a class="tlink" href="{u('features/')}">特長を詳しく見る</a></p>
 </div></section>
 
-<section class="sec mist"><div class="wrap own">
- <div>
-  <h2 class="h2">AIを活用しながら、|会話は自分の言葉で</h2>
-  <div class="txt">
-   <p>英語の準備にAIを活用していても、会議でのやりとりや、初対面の相手との会話では、自分の言葉で伝えたい</p>
-   <p>Camino Englishが大切にしているのは、そうした場面で使えるコミュニケーションの練習です</p>
-  </div>
+<section class="sec"><div class="wrap">
+ <div class="head2">
+  <h2>レッスンのテーマ</h2>
+  <p>ひとつに絞ることも、組み合わせることもできます。どのテーマも同じ料金です</p>
  </div>
+ <ul class="svc">{svc}</ul>
+</div></section>
+
+<section class="sec"><div class="wrap tb">
+ <img class="tb-ph" src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254" loading="lazy">
  <div>
-  <ul class="practice">{pl}</ul>
-  <p class="own-note">用意した英文を読むだけではなく、相手とのやりとりを重ねながら、会話を続ける力を育てていきます</p>
+  <h2 class="tb-name">{NAME}<span lang="en">Hiroki Takashima</span></h2>
+  <p class="bio">神戸のインターナショナルスクールで育ち、国際バカロレア（IB）を取得。英語と日本語の両方を母語として使い、外資系コンサルティングファームでは英語で仕事をしてきました。日本語話者がどこでつまずくのかを、自分の経験からも理解しています</p>
+  <div class="firms" aria-label="講師の職務経歴">{FIRMS}</div>
+  <p class="sec-link"><a class="tlink" href="{u('tutor/')}">講師について詳しく</a></p>
  </div>
 </div></section>
 
-{tutor_home}
-
-<section class="sec mist"><div class="wrap day">
- <div>
-  <h2 class="h2">平日の日中を、|英語の時間に</h2>
-  <p class="lead">レッスンは平日9:00〜17:00。在宅勤務の合間や、お子さまの登校中など、日中の50分を英語の練習にあてられます</p>
-  <div class="tl" role="img" aria-label="レッスン時間は平日の9時から17時（日本時間）">
-   <p class="tl-h">レッスンを受けられる時間（日本時間）</p>
-   <div class="tl-bar"><span class="tl-tick" style="left:25%"></span><span class="tl-tick" style="left:50%"></span><span class="tl-tick" style="left:75%"></span><div class="tl-on">レッスン時間</div></div>
-   <div class="tl-scale"><span style="left:0">0:00</span><span style="left:37.5%">9:00</span><span style="left:70.83%">17:00</span><span style="left:100%">24:00</span></div>
-  </div>
+<section class="sec"><div class="wrap">
+ <div class="head2">
+  <h2>料金</h2>
+  <p>入会金・教材費は0円。月額プランに最低契約期間はありません。レッスンは平日9:00〜17:00（日本時間）、Zoom または Google Meet で行います</p>
  </div>
- <ul class="who">{wh}</ul>
-</div></section>
-
-<section class="sec plans-sec"><div class="wrap">
- <div class="sec-head"><div><h2 class="h2">料金プラン</h2><p class="lead">どのテーマも同じ料金です。入会金・教材費はかかりません</p></div><a class="more" href="{u('price/')}">料金の詳細を見る</a></div>
- {plan_cards()}
- <p class="note plans-note">表示価格はすべて税込です。月額プランに最低契約期間はありません</p>
+ {plan_table(False)}
+ <p class="sec-link"><a class="tlink" href="{u('price/')}">料金とお支払いの詳細</a></p>
 </div></section>
 
 {closing()}'''
 
 page('', 'Camino English｜英語ネイティブの日本人講師によるオンライン英会話',
-     '英語ネイティブで、日本人。だから、つまずく所がわかる。ニュアンス、発音、文化の違いまで日本語で解説する、ビジネス向けのオンライン・マンツーマン英会話。平日9:00〜17:00、1回50分・6,000円（税込）、入会金・教材費0円',
+     '英語ネイティブで、日本人。だから、つまずく所がわかる。ニュアンス、発音、文化の違いまで日本語で解説する、社会人のためのオンライン・マンツーマン英会話。平日9:00〜17:00、1回50分・6,000円（税込）',
      home, ld=[{'@type': 'WebSite', '@id': SITE + BASE + '#website', 'url': SITE + BASE, 'name': 'Camino English', 'inLanguage': 'ja'},
                dict(ORG, description='英語ネイティブの日本人講師によるオンライン・マンツーマン英会話（平日 9:00〜17:00）'),
                {'@type': 'Service', 'name': 'オンライン・マンツーマン英会話', 'provider': {'@id': SITE + BASE + '#org'},
@@ -444,7 +378,7 @@ VIS = {
 }
 fx = ''.join(f'<li id="{k}">{ic(i, 120)}<div><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</div><div class="fx-v">{VIS[v]}</div></li>'
              for k, i, t, _, ps, v in FEATS)
-feat = f'''{phead('英語ネイティブで、日本人。|だから教えられること', 'ニュアンス、発音、文化の違い、そして仕事の場面。日本語話者がつまずく所を、日本語で解説しながら1対1で練習します', '特長')}
+feat = f'''{phead('特長', 'ニュアンス、発音、文化の違い、そして仕事の場面。日本語話者がつまずく所を、日本語で解説しながら1対1で練習します')}
 <section class="sec tight"><div class="wrap">
  <ul class="fx">{fx}</ul>
 </div></section>
@@ -453,7 +387,7 @@ page('features/', '特長｜Camino English', '英語ネイティブの日本人�
      'features/', '特長')
 
 # ------------------------------------------------------------------ lessons
-th = ''.join(f'<article class="th" id="{k}"><div class="th-h">{ic(i, 60)}<h2>{t}</h2></div><p class="what">{a}</p><p>{b}</p></article>'
+th = ''.join(f'<article class="th" id="{k}"><h2>{t}</h2><p class="what">{a}</p><p>{b}</p></article>'
              for k, i, t, a, b in THEMES)
 steps = [('ウォームアップ', '10分', ['最近の出来事や身近な話題について、英語で会話します。', '自然な雑談を通じて、英語を話す準備を整えます']),
          ('実践ロールプレイ', '20分', ['会議、面接、会食、旅行など、その日のテーマに沿って練習します。', '講師が相手役となり、質問や追加の問いかけを交えながら、実際の場面に近いやりとりを行います']),
@@ -461,20 +395,18 @@ steps = [('ウォームアップ', '10分', ['最近の出来事や身近な話�
          ('振り返り', '5分', ['その日に学んだポイントを整理し、次の会話で使いたい表現を確認します'])]
 st = ''.join(f'<li><span class="n">{k}</span><h3>{t}</h3><span class="min">{m}</span><p>{"".join(ps)}</p></li>'
              for k, (t, m, ps) in enumerate(steps, 1))
-less = f'''{phead('仕事でも、日常でも。|目的に合わせて学べます', 'ひとつのテーマに集中することも、複数のテーマを組み合わせることもできます', 'レッスン')}
+less = f'''{phead('レッスン', 'ひとつのテーマに集中することも、複数のテーマを組み合わせることもできます。どのテーマも同じ料金です')}
 <section class="sec tight"><div class="wrap">
  <div class="themes">{th}</div>
- <p class="same">どのテーマも、同じ料金で受講できます<a class="more" href="{u('price/')}">料金プランを見る</a></p>
 </div></section>
-<section class="sec mist"><div class="wrap">
- <h2 class="h2">50分のレッスンで、|話す・振り返る・|もう一度使う</h2>
- <p class="lead">実際に話す時間と、理解を深める時間の両方を大切にしています</p>
+<section class="sec"><div class="wrap">
+ <div class="head2"><h2>50分のレッスンの流れ</h2><p>実際に話す時間と、理解を深める時間の両方を大切にしています</p></div>
  <div class="bar" role="img" aria-label="50分の時間配分。ウォームアップ10分、実践ロールプレイ20分、フィードバック・言い換え練習15分、振り返り5分"><div>ウォームアップ</div><div>実践ロールプレイ</div><div>フィードバック・言い換え練習</div><div>振り返り</div></div>
  <div class="scale" aria-hidden="true"><span style="left:0">0分</span><span style="left:20%">10分</span><span style="left:60%">30分</span><span style="left:90%">45分</span><span style="left:100%">50分</span></div>
  <ol class="steps">{st}</ol>
  <p class="note steps-note">※時間配分は目安です。目的や練習内容に応じて調整します</p>
  <div class="ex">
-  <div><p class="label">練習する表現の一例</p><h3>会議で、|意見を求められたとき</h3></div>
+  <div><h3>練習の一例：|会議で意見を求められたとき</h3></div>
   <div class="conv">
    <div class="q"><p class="who-l">相手</p><p class="en" lang="en">“What’s your take on this?”</p><p class="ja">「これについて、どう思いますか？」</p></div>
    <div class="a"><p class="who-l">あなた</p><p class="en" lang="en">“I’d suggest waiting until Q3. That would give us more time to prepare.”</p><p class="ja">「第3四半期まで待つことを提案します。そうすれば、準備の時間をより多く確保できます」</p></div>
@@ -496,24 +428,25 @@ terms_rows = [
     ('プランの変更・休会・退会', ['前月末までにご連絡いただければ、翌月から変更できます', '最低契約期間や解約金はありません']),
 ]
 tr = ''.join(f'<div><dt>{t}</dt><dd><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></dd></div>' for t, xs in terms_rows)
-incl = ''.join(f'<li>{ic(i, 60)}<span>{a}</span><b>{b}</b></li>' for i, a, b in
-               [('entry0', '入会金', '0円'), ('book0', '教材費', '0円'), ('calendar', '最低契約期間', 'なし'), ('sameprice', 'テーマによる料金の違い', 'なし')])
-route = [('form', 'フォームから|お申し込み', '第3希望までの日時を選んでお送りください。2営業日以内に、メールで日程をご連絡します'),
-         ('counseling', '無料カウンセリング|（30分）', '英語を使いたい場面や現在のお悩みを伺い、レッスンの進め方とプランをご提案します'),
-         ('calendar', 'レッスン開始', '内容と料金をご確認いただいたうえで、初回の日程を決めてレッスンを始めます')]
-rt = ''.join(f'<li>{ic(i, 92)}<span class="n">{k}</span><h3>{t}</h3><p>{d}</p></li>' for k, (i, t, d) in enumerate(route, 1))
-pr = f'''{phead('目的にかかわらず、|わかりやすい料金で', 'どのテーマも同じ料金です。表示価格はすべて税込です', '料金プラン')}
-<section class="sec tight plans-sec"><div class="wrap">
- {plan_cards()}
- <ul class="incl">{incl}</ul>
- <div class="hours">{ic('daytime', 84)}<div><span class="h-l">レッスン時間（日本時間）</span><b>平日 9:00〜17:00</b><p>最終レッスンの開始は16:00です。土日・祝日と年末年始はお休みです。レッスンは Zoom または Google Meet で行います</p></div></div>
+facts_rows = [('入会金・教材費', '0円'), ('最低契約期間', 'なし（月単位で変更・休会・退会できます）'),
+              ('レッスン時間', '平日 9:00〜17:00（日本時間）。最終レッスンの開始は16:00、土日・祝日と年末年始はお休み'),
+              ('受講方法', 'Zoom または Google Meet'), ('テーマ', 'どのテーマも同じ料金')]
+pf = ''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in facts_rows)
+route = [('フォームからお申し込み', '第3希望までの日時を選んでお送りください。2営業日以内に、メールで日程をご連絡します'),
+         ('無料カウンセリング（30分）', '英語を使いたい場面や現在のお悩みを伺い、レッスンの進め方とプランをご提案します'),
+         ('レッスン開始', '内容と料金をご確認いただいたうえで、初回の日程を決めてレッスンを始めます')]
+rt = ''.join(f'<li><span class="n">{k}</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(route, 1))
+pr = f'''{phead('料金プラン', 'どのテーマも同じ料金です。表示価格はすべて税込です')}
+<section class="sec tight"><div class="wrap">
+ {plan_table()}
+ <dl class="kv">{pf}</dl>
 </div></section>
-<section class="sec mist" id="policy"><div class="wrap">
- <h2 class="h2">お支払い・日程の変更</h2>
- <dl class="terms-dl">{tr}</dl>
+<section class="sec" id="policy"><div class="wrap">
+ <div class="head2"><h2>お支払い・日程の変更</h2></div>
+ <dl class="kv">{tr}</dl>
 </div></section>
 <section class="sec"><div class="wrap">
- <h2 class="h2">受講までの流れ</h2>
+ <div class="head2"><h2>受講までの流れ</h2></div>
  <ol class="route">{rt}</ol>
 </div></section>
 {closing()}'''
@@ -523,7 +456,7 @@ page('price/', '料金プラン｜Camino English', '単発レッスン1回50分6
 # ------------------------------------------------------------------ tutor
 tut = f'''{phead('講師紹介')}
 <section class="sec tight"><div class="wrap tutor">
- <figure class="arch"><div class="ph"><img src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254"></div><figcaption><b>{NAME}</b><span lang="en">Hiroki Takashima</span><small>英語ネイティブの日本人講師</small></figcaption></figure>
+ <figure class="tp"><img src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254"><figcaption><b>{NAME}</b><span lang="en">Hiroki Takashima</span><small>英語ネイティブの日本人講師</small></figcaption></figure>
  <div class="msg">
   <h2>正しく話すだけでなく、|伝えたいことが|伝わるように</h2>
   <div class="txt">
@@ -598,11 +531,11 @@ def slot(n):
     </div>'''
 
 
-con = f'''{phead('まずは、|英語でできるように|なりたいことを|お聞かせください', '', '無料カウンセリング')}
+con = f'''{phead('無料カウンセリング', '30分・オンライン。英語を使いたい場面と、ご希望の日時をお送りください')}
 <section class="sec tight"><div class="wrap contact">
  <aside class="c-side">
-  <h2>無料カウンセリング<br>30分・オンライン</h2>
-  <ul class="voices"><li>会議で、|もう少し自信を持って|発言したい</li><li>英語面接に向けて、|経験や強みを整理したい</li><li>旅行や日常の会話を、|もっと楽しみたい</li></ul>
+  <h2>このような相談が多くあります</h2>
+  <ul class="voices"><li>会議で、もう少し自信を持って発言したい</li><li>英語面接に向けて、経験や強みを整理したい</li><li>発音が通じているか確かめたい</li></ul>
   <p>今のお悩みから、あなたに合った学び方を一緒に考えます。無理な勧誘はいたしません</p>
   <ol class="c-steps"><li><span>1</span>このフォームから、|ご希望の日時をお送りください</li><li><span>2</span>2営業日以内に、|メールで日程をご連絡します</li><li><span>3</span>Zoom または Google Meet で、|30分お話しします</li></ol>
  </aside>
