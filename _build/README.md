@@ -61,3 +61,26 @@ python3 _build/run.py
 | AP理系の単元と出題比率 | AP Central / AP Students の各科目ページ（2026-27年度） |
 
 PDFそのものは著作権の都合でこのフォルダに入れていません。
+
+## Camino English（/english/）
+
+社会人向けオンライン英会話のサイトです。子ども向けのページとは分けて運営し、互いにリンクしません。
+ページはすべて `english/build.py` から生成します（このフォルダと同じく公開されません）。
+
+| 変えたいもの | 編集するファイル |
+|---|---|
+| 文章・料金・よくある質問・規約 | `english/build.py` |
+| 見た目 | `../english/assets/style.css`（公開フォルダ側） |
+| フォームの動き（日付の選択・送信先） | `../english/assets/site.js`（祝日の一覧もここ） |
+| アイコン | `english/icons.py` を編集し、`python3 _build/english/icons.py` を実行 |
+| トップの写真 | `english/assets/img/hero.jpg` を差し替え（縦長 4:5 推奨）てから build.py を実行 |
+
+編集したら、リポジトリの直下で次の1行を実行します。`sitemap.xml` の /english/ の行も一緒に更新されます。
+
+```
+python3 _build/english/build.py
+```
+
+- 文末の「。」は自動で外れます（文と文のあいだの「。」は残ります）。見出しの `|` は改行してよい位置です。
+- `hero.jpg` が講師の写真（`tutor.jpg`）と同じあいだは、トップの講師紹介に写真を重ねて出しません。別の写真に替えると自動で表示されます。
+- 祝日の一覧（`site.js` の `HOLI`）は2027年末までです。2028年分は2027年中に追加します。
