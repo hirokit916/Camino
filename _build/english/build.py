@@ -19,7 +19,6 @@ Photos: english/assets/img/hero.jpg is the large photo at the top of the home
 page. While it is the same file as tutor.jpg (the portrait), the home page shows
 the tutor section without a second copy of the portrait.
 """
-import filecmp
 import html as H
 import json
 import os
@@ -54,11 +53,6 @@ for src, dst in [('logo-mark.png', 'mark.png'), ('logo-mckinsey.png', 'logo-mcki
     d = os.path.join(IMG, dst)
     if not os.path.exists(d):
         shutil.copyfile(os.path.join(ROOT, src), d)
-if not os.path.exists(os.path.join(IMG, 'hero.jpg')):
-    shutil.copyfile(os.path.join(IMG, 'tutor.jpg'), os.path.join(IMG, 'hero.jpg'))
-HERO_IS_PORTRAIT = filecmp.cmp(os.path.join(IMG, 'hero.jpg'), os.path.join(IMG, 'tutor.jpg'), shallow=False)
-HERO_ALT = '講師 髙島宏樹' if HERO_IS_PORTRAIT else 'オンラインで英会話レッスンを受ける様子'
-HERO_POS = '50% 24%' if HERO_IS_PORTRAIT else '50% 50%'
 
 
 # ------------------------------------------------------------------ helpers
@@ -86,6 +80,7 @@ def text(s):
 # small line icons (24px grid) for the worries list
 LINE = {
     'talk': '<path d="M3.5 5.5h11a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H9l-3.5 3v-3h-2a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M16.5 9.5h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5l-3.2-2.5H12"/>',
+    'alert': '<path d="M4 4.5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3.5v-3.5H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 8v4"/><path d="M12 14.6h.01"/>',
     'doc': '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M10 12.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.5"/><path d="M12 18h.01"/>',
     'wave': '<path d="M3 12h1.5M7 8.5v7M10.5 5v14M14 8v8M17.5 10v4M21 12h-1"/>',
     'cup': '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/>',
@@ -127,11 +122,6 @@ def page(path, title, desc, body, active=None, crumb=None, js=False, ld=None):
         bc = f'<nav class="crumb" aria-label="パンくずリスト"><a href="{u()}">Camino English</a><span>{crumb}</span></nav>'
     body = clean(body.replace('{CRUMB}', bc))
     clip = ''
-    if path == '':
-        clip = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
-                '<clipPath id="heroClip" clipPathUnits="objectBoundingBox"><path d="M0.22,0 C0.04,0.28 0.04,0.7 0.46,1 C0.7,0.94 0.9,0.87 1,0.85 L1,0 Z"/></clipPath>'
-                '<clipPath id="heroClipM" clipPathUnits="objectBoundingBox"><path d="M0,0 L1,0 L1,0.84 C0.7,0.99 0.34,1.02 0,0.88 Z"/></clipPath>'
-                '</defs></svg>\n')
     doc = f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -231,32 +221,33 @@ def plan_cards():
 
 
 FEATS = [
-    ('scene', 'あなたが英語を使う場面から、|レッスンを設計',
-     '会議、英語面接、同僚との雑談、旅行先。目標とレベルに合わせて、練習内容を組み立てます',
-     ['会議、英語面接、海外の同僚との雑談、旅行先でのやりとり。',
-      '決まった教材を一律に進めるのではなく、目標と現在のレベルに合わせて練習内容を組み立てます。実際の場面を想定したロールプレイで、必要な表現を使う練習を重ねます'],
-     'chips'),
-    ('structure', '実務経験を生かした、|伝わる話の組み立て',
-     '結論から話す、理由を添える。外資系コンサルティングファームでの経験を生かして指導します',
-     ['文法や発音だけでなく、何を、どの順番で伝えるかにも着目します。',
-      '結論から話す、理由を添える、相手の意見を確認する。外資系コンサルティングファームでの実務経験を生かし、仕事でも日常でも役立つ話の組み立て方を練習します'],
-     'seq'),
-    ('japanese', '日本語で理解し、|英語で実践する',
-     'ニュアンスや疑問は日本語で確認。伝えたい内容に合った表現を一緒に考えます',
-     ['言葉のニュアンスや疑問は、日本語で確認できます。',
-      '日英バイリンガル講師が、伝えたい内容や相手との関係に合った表現を一緒に考えます'],
+    # id, icon, title, one line for the home page, paragraphs for the features page, visual
+    ('nuance', 'japanese', '言いたいことの温度感まで、|英語で伝える',
+     '日本語で言いたいことのニュアンスを汲み取り、英語で同じ印象になる言い方を選びます',
+     ['丁寧すぎる、強すぎる、遠回しすぎる。直訳では、思ったとおりに伝わらないことがあります。',
+      '日本語で「本当はこう言いたい」を伺い、相手との関係や場面に合った英語の言い方を一緒に選びます'],
      'asks'),
-    ('feedback', '話して終わりにしない、|具体的なフィードバック',
+    ('pron', 'pronunciation', '日本語話者がつまずく|発音を、理由から',
+     'LとR、th、強く読む位置。日本語にない音とリズムを、日本語で説明して直します',
+     ['LとR、thの音、単語のどこを強く読むか、文のどの言葉を強調するか。',
+      '日本語にない音やリズムは、ひとりでは気づきにくいものです。なぜ聞き取りにくいのか、口や舌をどう動かすのかを日本語で説明し、その場で聞き取って直します'],
+     'stress'),
+    ('culture', 'culture', '表現の裏にある、|文化の違いまで',
+     '断り方や雑談の距離感など、言葉の背景にある考え方の違いまで説明します',
+     ['同じ内容でも、日本語と英語では伝え方の順番や距離感が違います。',
+      '断り方、褒められたときの返し方、雑談で踏み込む深さ。日本と英語圏の両方で育った講師が、表現の背景にある考え方まで説明します'],
+     'chips'),
+    ('business', 'meeting', '会議・面接・会食で、|そのまま使える英語',
+     '外資系コンサルティングファームで英語を使ってきた講師が、仕事の場面に沿って練習します',
+     ['会議での発言、英語面接、取引先との会食。実際の場面を想定したロールプレイで練習します。',
+      '結論から話す、理由を添える、相手の意見を確認する。外資系コンサルティングファームで英語を使って働いてきた講師が、仕事で伝わる話の組み立て方をお伝えします'],
+     'seq'),
+    ('feedback', 'feedback', '話して終わりにしない、|具体的なフィードバック',
      'より自然な言い方をその場で振り返り、言い換えてもう一度話すところまで練習します',
      ['うまく伝えられなかったことや、より自然に言える表現を、その場で振り返ります。',
       '解説を聞くだけでなく、言い換えてもう一度話すところまで練習。「わかった」を、次の会話で使える表現につなげます'],
      'loop'),
-    ('pronunciation', 'ひとりでは気づきにくい、|発音とアクセント',
-     '強く読む位置や音のつながりを、講師がその場で聞き取ってお伝えします',
-     ['単語のどこを強く読むか。文のどの言葉を強調するか。',
-      '録音を聞くだけでは気づきにくい違いを、講師がその場で聞き取ってお伝えします。会議や面接で実際に話す内容を使って練習することもできます'],
-     'stress'),
-    ('sametutor', '担当は、|毎回同じ講師',
+    ('tutor', 'sametutor', '担当は、|毎回同じ講師',
      '目標や苦手な表現を把握したうえで、前回の続きから練習できます',
      ['すべてのレッスンを、同じ講師が担当します。',
       '目標やこれまでに練習した表現、苦手なポイントを把握したうえで、前回の続きから練習を重ねられます'],
@@ -279,6 +270,7 @@ THEMES = [
 ]
 
 STRESS = [
+    ('<b>r</b>ight<i>/</i>|<b>l</b>ight<i>/</i>|<b>th</b>ink<i>/</i>|<b>s</b>ink', '日本語にない音の違いで、別の単語になる'),
     ('<b>PHO</b>tograph<i>/</i>|pho<b>TO</b>graphy<i>/</i>|photo<b>GRAPH</b>ic', '同じ語の仲間でも、強く読む位置が変わる'),
     ('<b>RE</b>cord<small>（名詞）</small><i>/</i>|re<b>CORD</b><small>（動詞）</small>', '品詞によって、アクセントの位置が変わる'),
     ('I didn’t say <b>HE</b> took it.<i>/</i>|I didn’t <b>SAY</b> he took it.', 'どの言葉を強調するかで、伝わる意味が変わる'),
@@ -290,35 +282,49 @@ def stress_list():
         f'<li><p class="w" lang="en">{w}</p><p class="j">{j}</p></li>' for w, j in STRESS) + '</ul>'
 
 
-FIRMS = (f'<img src="{u("assets/img/logo-mckinsey.png")}" alt="McKinsey &amp; Company" width="512" height="160" loading="lazy">'
-         f'<img src="{u("assets/img/logo-rolandberger.png")}" alt="Roland Berger" width="332" height="160" loading="lazy">'
-         f'<img class="pwc" src="{u("assets/img/logo-pwc.png")}" alt="PwC" width="211" height="160" loading="lazy">')
+FIRMS = (f'<img src="{u("assets/img/logo-mckinsey.png")}" alt="McKinsey &amp; Company" width="512" height="160">'
+         f'<img src="{u("assets/img/logo-rolandberger.png")}" alt="Roland Berger" width="332" height="160">'
+         f'<img class="pwc" src="{u("assets/img/logo-pwc.png")}" alt="PwC" width="211" height="160">')
 
 FACTS = f'''<dl class="facts">
  <div><dt>職務経歴</dt><dd class="lg">{FIRMS}</dd></div>
  <div><dt>学歴</dt><dd class="ka">Canadian Academy・|国際バカロレア（IB）取得<br>ユニバーシティ・カレッジ・ロンドン|（UCL）修了</dd></div>
  <div><dt>資格</dt><dd>米国教員資格</dd></div>
  <div><dt>指導経験</dt><dd>約10年</dd></div>
- <div><dt>対応言語</dt><dd>日本語・英語</dd></div>
+ <div><dt>使用言語</dt><dd>英語・日本語（ともに母語）</dd></div>
 </dl>
 <p class="note facts-note">※記載の企業名は、講師個人の職務経歴を示すものです</p>'''
 
 # ------------------------------------------------------------------ home
 hf = ''.join(f'<li>{ic(i, 40)}<span>{t}</span></li>' for i, t in [
-    ('clock50', '1回50分・<br>6,000円（税込）'), ('entry0', '入会金・<br>教材費0円'), ('japanese', '日本語で<br>質問できる')])
+    ('clock50', '1回50分・<br>6,000円（税込）'), ('entry0', '入会金・<br>教材費0円'), ('daytime', '平日<br>9:00〜17:00')])
+
+SERVICES = [('lessons/#meeting', '会議・プレゼンテーション', 'Meetings &amp; Presentations'),
+            ('lessons/#interview', '英語面接', 'Job Interviews'),
+            ('lessons/#networking', '雑談・会食・ネットワーキング', 'Small Talk &amp; Networking'),
+            ('features/#pron', '発音・アクセント', 'Pronunciation'),
+            ('lessons/#travel', '旅行・日常会話', 'Travel &amp; Everyday English'),
+            ('lessons/#exam', '資格試験のスピーキング', 'Speaking Tests')]
+svc = ''.join(f'<li><a href="{u(h)}"><b>{j}</b><span lang="en">{e}</span></a></li>' for h, j, e in SERVICES)
 
 worries = [('talk', '会議で意見を求められると、|言いたいことが|すぐに英語で出てこない'),
-           ('doc', 'メールや資料はAIで準備できても、|質問された瞬間に|言葉に詰まってしまう'),
+           ('alert', '丁寧に言ったつもりが、|相手に強く|伝わっていないか不安'),
            ('wave', '自分の発音やアクセントが、|きちんと伝わっているのか|わからない'),
-           ('cup', '海外の同僚や旅先での会話が、|あいさつだけで|終わってしまう')]
+           ('cup', '海外の同僚や取引先との雑談が、|あいさつだけで|終わってしまう')]
 wl = ''.join(f'<li><span class="ic">{line(i)}</span><p>{t}</p></li>' for i, t in worries)
+
+PILLAR_EX = {'nuance': '<span lang="en">“Can you…?”</span> と <span lang="en">“Could you…?”</span>、印象はどう違う？',
+             'pron': '<span lang="en">right / light</span>、<span lang="en">think / sink</span>',
+             'culture': '褒められたら、<span lang="en">“Thank you.”</span> と受け止めるのが自然',
+             'business': '結論から話す、理由を添える、意見を確認する'}
+PILLAR_T = {'nuance': 'ニュアンス', 'pron': '発音', 'culture': '文化の違い', 'business': 'ビジネスの場面'}
+pil = ''.join(f'<li>{ic(i, 64)}<h3>{PILLAR_T[k]}</h3><p>{h}</p><p class="pex">{PILLAR_EX[k]}</p></li>'
+              for k, i, t, h, _, _ in FEATS if k in PILLAR_EX)
 
 practice = [('intent', '質問の意図を確かめる', 'Just to clarify, are you asking about the timeline or the budget?'),
             ('organize', '考えを整理して伝える', 'There are two reasons for this. First, …'),
             ('adapt', '相手の反応に合わせて、|言い方を変える', 'Let me put it another way.')]
 pl = ''.join(f'<li>{ic(i)}<div><b>{t}</b><span lang="en">“{e}”</span></div></li>' for i, t, e in practice)
-
-fg = ''.join(f'<li>{ic(i)}<h3>{t}</h3><p>{s}</p></li>' for i, t, s, _, _ in FEATS)
 
 who = [('remote', '在宅勤務の方', '会議の合間や昼休みに'),
        ('parent', '子育て中の方', 'お子さまの登校・登園中に'),
@@ -328,69 +334,61 @@ who = [('remote', '在宅勤務の方', '会議の合間や昼休みに'),
        ('travel', '旅行や趣味で使いたい方', '自分のペースで、無理なく')]
 wh = ''.join(f'<li>{ic(i, 48)}<div><b>{t}</b><span>{s}</span></div></li>' for i, t, s in who)
 
-tm = ''.join(f'<a href="{u("lessons/")}#{k}">{ic(i, 44)}<span>{t}</span></a>' for k, i, t, _, _ in THEMES)
-
-if HERO_IS_PORTRAIT:
-    tutor_home = f'''<section class="sec"><div class="wrap tb">
- <div class="tb-name">
-  <p class="label">講師紹介</p>
-  <h2 class="name">{NAME}</h2><span class="en" lang="en">Hiroki Takashima</span>
-  <p class="role">日英バイリンガル講師</p>
-  <blockquote>正しく話すだけでなく、<br>伝えたいことが伝わるように</blockquote>
- </div>
- <div>
-  <p class="bio">神戸のインターナショナルスクールで育ち、<b>国際バカロレア（IB）</b>を取得。<b>外資系コンサルティングファーム</b>で働く中で、英語で大切なのは正確さだけではないと実感してきました。レッスンでは、間違いを直すだけでなく、「本当は何を伝えたかったのか」を大切にしています</p>
-  {FACTS}
-  <div class="links"><a class="more" href="{u('tutor/')}">講師について詳しく</a></div>
- </div>
-</div></section>'''
-else:
-    tutor_home = f'''<section class="sec"><div class="wrap tb has-photo">
+tutor_home = f'''<section class="sec"><div class="wrap tb has-photo">
  <figure class="arch"><div class="ph"><img src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254" loading="lazy"></div></figure>
  <div>
   <p class="label">講師紹介</p>
   <h2 class="name">{NAME}</h2><span class="en" lang="en">Hiroki Takashima</span>
-  <p class="bio">神戸のインターナショナルスクールで育ち、<b>国際バカロレア（IB）</b>を取得。<b>外資系コンサルティングファーム</b>で働く中で、英語で大切なのは正確さだけではないと実感してきました。レッスンでは、間違いを直すだけでなく、「本当は何を伝えたかったのか」を大切にしています</p>
+  <p class="role">英語ネイティブの日本人講師</p>
+  <p class="bio">神戸のインターナショナルスクールで育ち、<b>国際バカロレア（IB）</b>を取得。日本語と英語の両方を母語として使い、<b>外資系コンサルティングファーム</b>では英語で仕事をしてきました。日本語話者がどこでつまずくのかを、自分の経験からも理解しています</p>
   {FACTS}
   <div class="links"><a class="more" href="{u('tutor/')}">講師について詳しく</a></div>
  </div>
 </div></section>'''
 
-home = f'''<section class="hero{' is-portrait' if HERO_IS_PORTRAIT else ''}" style="--pos:{HERO_POS}">
+home = f'''<section class="hero">
  <div class="hero-field"></div>
- <div class="hero-photo"><img src="{u('assets/img/hero.jpg')}" alt="{HERO_ALT}" width="1254" height="1254" fetchpriority="high"></div>
  <div class="hero-path" aria-hidden="true"><svg viewBox="0 0 1440 760" preserveAspectRatio="none"><path d="M1440,468 C1322,516 1238,660 1040,702 C862,740 702,708 546,724 C408,738 306,760 196,760"/></svg></div>
- <div class="wrap"><div class="hero-copy">
-  <p class="hero-who">オンライン・マンツーマン英会話<span>平日 9:00〜17:00</span></p>
-  <h1><span>言いたいことを、</span><span>その場で|伝えられる英語へ</span></h1>
-  <p class="lead">ビジネスから日常まで。<br>あなたの目的に合わせた、|オンライン・マンツーマン英会話</p>
-  <ul class="hf" aria-label="レッスンの概要">{hf}</ul>
-  <div class="cta"><a class="btn btn-solid" href="{u('contact/')}">無料カウンセリングに申し込む</a><a class="btn btn-line" href="{u('price/')}">料金プランを見る</a></div>
-  <dl class="meta"><dt>レッスン時間</dt><dd>平日 9:00〜17:00（日本時間）</dd><dt>受講方法</dt><dd>オンライン（Zoom・Google Meet）</dd></dl>
- </div></div>
+ <div class="wrap">
+  <div class="hero-copy">
+   <p class="hero-who">オンライン・マンツーマン英会話<span>平日 9:00〜17:00</span></p>
+   <h1><span>英語ネイティブで、日本人。</span><span>だから、|つまずく所がわかる</span></h1>
+   <p class="lead">ニュアンス、発音、文化の違いまで、日本語で解説。<br>会議や面接など、仕事で使える英語を|オンラインのマンツーマンで</p>
+   <ul class="hf" aria-label="レッスンの概要">{hf}</ul>
+   <div class="cta"><a class="btn btn-solid" href="{u('contact/')}">無料カウンセリングに申し込む</a><a class="btn btn-line" href="{u('price/')}">料金プランを見る</a></div>
+  </div>
+  <figure class="hero-card" aria-label="レッスンで扱う表現の例">
+   <p class="hc-q">「よろしくお願いします」</p>
+   <p class="hc-n">英語には、|ひと言で置き換えられる表現が|ありません。|場面によって言い方を変えます</p>
+   <ul>
+    <li><span>初対面のあいさつで</span><b lang="en">“Great to meet you. I’m looking forward to working with you.”</b></li>
+    <li><span>仕事をお願いするときに</span><b lang="en">“I’d really appreciate your help with this.”</b></li>
+   </ul>
+   <figcaption>こうした日本語と英語の違いを、|レッスンで一つずつ解説します</figcaption>
+  </figure>
+ </div>
 </section>
 
-<section class="band" aria-label="講師の経歴"><div class="wrap">
- <ul class="stats">
-  <li><b><small class="pre">約</small>10<small>年</small></b><span>指導経験</span></li>
-  <li><b>3<small>社</small></b><span>外資系コンサルティング|ファームでの実務経験</span></li>
-  <li><b>9:00<small>〜</small>17:00</b><span>平日の日中に、オンラインでマンツーマン</span></li>
- </ul>
- <div class="firms">
-  <h2>講師の職務経歴</h2>
-  <div class="logos">{FIRMS}</div>
-  <p class="note">※記載の企業名は、講師個人の職務経歴を示すものです</p>
+<section class="band" aria-labelledby="svc-h"><div class="wrap svc">
+ <div class="svc-head">
+  <h2 id="svc-h">提供しているレッスン</h2>
+  <p>ひとつのテーマに絞ることも、組み合わせることもできます。どのテーマも同じ料金です</p>
+  <a class="more on-dark" href="{u('lessons/')}">レッスン内容を見る</a>
  </div>
+ <ul class="svc-list">{svc}</ul>
 </div></section>
-
-{tutor_home}
 
 <section class="sec mist"><div class="wrap">
  <h2 class="h2 lg">こんなお悩みは|ありませんか？</h2>
  <ul class="worry">{wl}</ul>
 </div></section>
 
-<section class="sec"><div class="wrap own">
+<section class="sec"><div class="wrap">
+ <div class="sec-head"><div><h2 class="h2 lg">日本人の感覚と、|ネイティブの英語。|その両方で教えます</h2><p class="lead">英語ネイティブで、日本語も母語。だから、日本語で言いたいことと、英語での伝わり方の違いを説明できます</p></div><a class="more" href="{u('features/')}">特長を詳しく見る</a></div>
+ <ul class="pillars">{pil}</ul>
+</div></section>
+
+<section class="sec mist"><div class="wrap own">
  <div>
   <h2 class="h2">AIを活用しながら、|会話は自分の言葉で</h2>
   <div class="txt">
@@ -404,19 +402,7 @@ home = f'''<section class="hero{' is-portrait' if HERO_IS_PORTRAIT else ''}" sty
  </div>
 </div></section>
 
-<section class="sec mist"><div class="wrap">
- <div class="sec-head"><h2 class="h2">Camino Englishの特長</h2><a class="more" href="{u('features/')}">特長を詳しく見る</a></div>
- <ul class="feat">{fg}</ul>
-</div></section>
-
-<section class="sec"><div class="wrap pron">
- <div>
-  {ic('pronunciation', 72, 'pron-ic')}
-  <h2 class="h2">ひとりでは|気づきにくい、|発音とアクセント</h2>
-  <p class="lead">単語のどこを強く読むか。文のどの言葉を強調するか。録音を聞くだけでは気づきにくい違いを、講師がその場で聞き取ってお伝えします</p>
- </div>
- {stress_list()}
-</div></section>
+{tutor_home}
 
 <section class="sec mist"><div class="wrap day">
  <div>
@@ -431,12 +417,7 @@ home = f'''<section class="hero{' is-portrait' if HERO_IS_PORTRAIT else ''}" sty
  <ul class="who">{wh}</ul>
 </div></section>
 
-<section class="sec"><div class="wrap">
- <div class="sec-head"><div><h2 class="h2">仕事でも、日常でも。|目的に合わせて学べます</h2><p class="lead">ひとつのテーマに集中することも、複数のテーマを組み合わせることもできます</p></div><a class="more" href="{u('lessons/')}">レッスン内容を見る</a></div>
- <nav class="themes-mini" aria-label="レッスンのテーマ">{tm}</nav>
-</div></section>
-
-<section class="sec mist plans-sec"><div class="wrap">
+<section class="sec plans-sec"><div class="wrap">
  <div class="sec-head"><div><h2 class="h2">料金プラン</h2><p class="lead">どのテーマも同じ料金です。入会金・教材費はかかりません</p></div><a class="more" href="{u('price/')}">料金の詳細を見る</a></div>
  {plan_cards()}
  <p class="note plans-note">表示価格はすべて税込です。月額プランに最低契約期間はありません</p>
@@ -444,32 +425,31 @@ home = f'''<section class="hero{' is-portrait' if HERO_IS_PORTRAIT else ''}" sty
 
 {closing()}'''
 
-page('', 'Camino English｜外資系コンサル出身講師のオンライン・マンツーマン英会話',
-     '言いたいことを、その場で伝えられる英語へ。外資系コンサルティングファームでの実務経験を持つ日英バイリンガル講師による、平日日中のオンライン・マンツーマン英会話。1回50分・6,000円（税込）、入会金・教材費0円',
+page('', 'Camino English｜英語ネイティブの日本人講師によるオンライン英会話',
+     '英語ネイティブで、日本人。だから、つまずく所がわかる。ニュアンス、発音、文化の違いまで日本語で解説する、ビジネス向けのオンライン・マンツーマン英会話。平日9:00〜17:00、1回50分・6,000円（税込）、入会金・教材費0円',
      home, ld=[{'@type': 'WebSite', '@id': SITE + BASE + '#website', 'url': SITE + BASE, 'name': 'Camino English', 'inLanguage': 'ja'},
-               dict(ORG, description='オンライン・マンツーマン英会話（平日 9:00〜17:00）'),
+               dict(ORG, description='英語ネイティブの日本人講師によるオンライン・マンツーマン英会話（平日 9:00〜17:00）'),
                {'@type': 'Service', 'name': 'オンライン・マンツーマン英会話', 'provider': {'@id': SITE + BASE + '#org'},
                 'offers': [{'@type': 'Offer', 'name': n, 'price': a.replace(',', ''), 'priceCurrency': 'JPY'} for _, n, _, a, _, _, _, _ in PLANS]}])
 
 # ------------------------------------------------------------------ features
-CHIPS = ''.join(f'<span class="chip">{ic(i, 34)}{t}</span>' for i, t in
-                [('meeting', '会議'), ('interview', '英語面接'), ('networking', '同僚との雑談'), ('travel', '旅行先')])
+CHIPS = ''.join(f'<span class="chip t">{t}</span>' for t in ['断り方', '褒められたときの返し方', '雑談の距離感', '意見の伝え方', 'あいづちと間合い'])
 VIS = {
     'chips': f'<div class="chips">{CHIPS}</div>',
     'seq': '<ol class="seq v"><li><b>結論</b>から話す</li><li><b>理由</b>を添える</li><li>相手の<b>意見</b>を確認する</li></ol>',
-    'asks': '<div class="asks"><p>この表現は、少し強すぎる？</p><p>丁寧に断るには、どう言えばいい？</p></div>',
+    'asks': '<div class="asks"><p>この言い方だと、少し強すぎる？</p><p>角を立てずに断るには、どう言えばいい？</p></div>',
     'loop': '<ol class="seq loop"><li><b>話す</b></li><li><b>振り返る</b></li><li><b>もう一度使う</b></li></ol>',
     'stress': stress_list(),
     'tick': '<ul class="tick"><li>前回の続きから始められる</li><li>苦手な表現を踏まえて練習できる</li><li>目標の変化に合わせて内容を調整できる</li></ul>',
 }
-fx = ''.join(f'<li>{ic(i, 120)}<div><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</div><div class="fx-v">{VIS[v]}</div></li>'
-             for i, t, _, ps, v in FEATS)
-feat = f'''{phead('Camino Englishの特長', '英語を使う場面に合わせて、話の組み立てから発音まで、1対1で練習します')}
+fx = ''.join(f'<li id="{k}">{ic(i, 120)}<div><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</div><div class="fx-v">{VIS[v]}</div></li>'
+             for k, i, t, _, ps, v in FEATS)
+feat = f'''{phead('英語ネイティブで、日本人。|だから教えられること', 'ニュアンス、発音、文化の違い、そして仕事の場面。日本語話者がつまずく所を、日本語で解説しながら1対1で練習します', '特長')}
 <section class="sec tight"><div class="wrap">
  <ul class="fx">{fx}</ul>
 </div></section>
 {closing()}'''
-page('features/', '特長｜Camino English', 'Camino Englishの特長。英語を使う場面からレッスンを設計し、外資系コンサルティングファームでの実務経験を生かして、伝わる話し方と発音・アクセントを1対1で練習します', feat,
+page('features/', '特長｜Camino English', '英語ネイティブの日本人講師が、ニュアンス、発音、文化の違い、仕事で伝わる話の組み立てまで、日本語で解説しながら1対1で練習します', feat,
      'features/', '特長')
 
 # ------------------------------------------------------------------ lessons
@@ -543,7 +523,7 @@ page('price/', '料金プラン｜Camino English', '単発レッスン1回50分6
 # ------------------------------------------------------------------ tutor
 tut = f'''{phead('講師紹介')}
 <section class="sec tight"><div class="wrap tutor">
- <figure class="arch"><div class="ph"><img src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254"></div><figcaption><b>{NAME}</b><span lang="en">Hiroki Takashima</span><small>日英バイリンガル講師</small></figcaption></figure>
+ <figure class="arch"><div class="ph"><img src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254"></div><figcaption><b>{NAME}</b><span lang="en">Hiroki Takashima</span><small>英語ネイティブの日本人講師</small></figcaption></figure>
  <div class="msg">
   <h2>正しく話すだけでなく、|伝えたいことが|伝わるように</h2>
   <div class="txt">
@@ -557,12 +537,13 @@ tut = f'''{phead('講師紹介')}
  </div>
 </div></section>
 {closing()}'''
-page('tutor/', '講師紹介｜Camino English', '講師 髙島宏樹。神戸のインターナショナルスクールで育ち、国際バカロレア（IB）を取得。外資系コンサルティングファームでの実務経験を持つ日英バイリンガル講師', tut,
+page('tutor/', '講師紹介｜Camino English', '講師 髙島宏樹。神戸のインターナショナルスクールで育った英語ネイティブの日本人講師。国際バカロレア（IB）取得、外資系コンサルティングファームで英語を使って働いてきた経験から、仕事で伝わる英語を教えます', tut,
      'tutor/', '講師紹介')
 
 # ------------------------------------------------------------------ faq
 FAQ = [
     ('レッスンについて', [
+        ('講師は英語ネイティブですか？', ['はい。神戸のインターナショナルスクールで育ち、英語と日本語の両方を母語として使います。', '日本語話者がつまずきやすい発音や表現、文化の違いを、日本語で説明できるのが特長です']),
         ('英語に自信がなくても受講できますか？', ['はい。現在のレベルに合わせて、必要に応じて日本語も使いながら進めます。最初から流暢に話す必要はありません。', 'まずは無料カウンセリングで、英語を使いたい場面や、不安に感じていることをお聞かせください']),
         ('レッスン中に日本語で質問できますか？', ['はい。言いたいことを英語にできないときや、文法・表現の違いを確認したいときは、日本語で質問できます。', '内容を理解したうえで、英語で伝える練習につなげていきます']),
         ('発音やアクセントも直してもらえますか？', ['はい。単語のアクセントの位置、文の中で強調する言葉、音のつながりなど、ひとりでは気づきにくい点を、講師がその場で聞き取ってお伝えします。', '会議や面接など、実際に話す内容を使って練習することもできます']),
@@ -768,4 +749,4 @@ sm = sm.replace('</urlset>', entries + '</urlset>')
 with open(sm_path, 'w', encoding='utf-8') as f:
     f.write(sm)
 
-print('built', len(pages), 'pages; hero is the portrait' if HERO_IS_PORTRAIT else 'pages; hero photo in use')
+print('built', len(pages), 'pages')

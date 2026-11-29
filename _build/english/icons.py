@@ -293,6 +293,14 @@ ICONS['daytime'] = svg(
     solid('<circle cx="32" cy="34" r="2.2"/>') +
     ln('<path d="M32 3v3.5M18 6.5l1.8 3M46 6.5l-1.8 3"/>', 2.2, B))
 
+# 文化の違い: a globe with a speech bubble
+ICONS['culture'] = svg(
+    both('<circle cx="27" cy="34" r="20"/>') +
+    ln('<path d="M7 34h40M27 14c-7 6-7 34 0 40M27 14c7 6 7 34 0 40M10 24h34M10 44h34"/>', 1.8) +
+    fl('<path d="M38 6h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-9l-6 5v-5h-5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/>', W) +
+    solid('<path d="M38 6h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-9l-6 5v-5h-5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/>', B) +
+    ln('<path d="M42 12.5h12M42 17h8"/>', 2, W))
+
 for name, s in ICONS.items():
     open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf-8').write(s)
 print(len(ICONS), 'icons:', ' '.join(ICONS))
