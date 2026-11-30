@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, 'english')
 IMG = os.path.join(OUT, 'assets', 'img')
 SITE = 'https://caminotutor.com'
 BASE = '/english/'
-LASTMOD = '2026-11-29'
+LASTMOD = '2026-11-30'
 ASSET_V = '20261129'
 
 TABS = [('features/', '指導の特長'), ('lessons/', 'レッスン内容'), ('tutor/', '講師紹介'),
@@ -179,17 +179,24 @@ def page(path, title, desc, body, active=None, crumb=None, js=False, ld=None):
         f.write(doc)
 
 
-def phead(h1, lead='', label=''):
+def phead(h1, lead='', label='', leaf=True):
     ld = f'<p class="lead">{lead}</p>' if lead else ''
-    return f'<section class="phead"><div class="wrap">{{CRUMB}}<h1>{h1}</h1>{ld}</div></section>'
+    lf = f'<img class="ph-leaf" src="{u("assets/img/leaf-a.jpg")}" alt="" width="344" height="288">' if leaf else ''
+    return f'<section class="phead">{lf}<div class="wrap">{{CRUMB}}<h1>{h1}</h1>{ld}</div></section>'
+
+
+SILK = '<div class="silk" aria-hidden="true"></div>'
 
 
 def closing():
-    return f'''<section class="closing"><div class="wrap"><div class="in">
- <h2>無料カウンセリング</h2>
- <p>現在の英語力、学習目的、英語を使用する場面などをお伺いします。30分のオンライン相談を通じて、レッスン内容や受講方法をご案内します</p>
- <a class="btn" href="{u('contact/')}">無料カウンセリングに申し込む</a>
-</div></div></section>'''
+    return f'''<section class="closing">{SILK}
+ <img class="cl-ph" src="{u('assets/img/desk.jpg')}" alt="" width="816" height="448" loading="lazy">
+ <div class="wrap"><div class="in">
+  <h2>無料カウンセリング</h2>
+  <p>現在の英語力、学習目的、英語を使用する場面などをお伺いします。30分のオンライン相談を通じて、レッスン内容や受講方法をご案内します</p>
+  <a class="btn" href="{u('contact/')}">無料カウンセリングに申し込む</a>
+ </div></div>
+</section>'''
 
 
 # ------------------------------------------------------------------ shared content
@@ -287,11 +294,13 @@ FACTS = f'''<dl class="facts">
 pil = ''.join(f'<li><h3>{t}</h3><p>{h}</p></li>' for k, t, h, _, _ in FEATS if h)
 svc = ''.join(f'<li><a href="{u("lessons/")}#{k}"><span class="en" lang="en">{e}</span><span class="ja">{w}</span></a></li>' for k, e, w, _ in THEMES)
 
-home = f'''<section class="hero"><div class="wrap">
- <h1><span>英語と日本語、両方を母語とする</span><span>講師による英語指導</span></h1>
+home = f'''<section class="hero">
+ <img class="hero-ph" src="{u('assets/img/hero.jpg')}" alt="受講者と英語で会話する講師" width="1316" height="1320" fetchpriority="high">
+ <div class="wrap">
  <div class="hero-copy">
+  <h1><span>英語と日本語、両方を母語とする</span><span>講師による英語指導</span></h1>
   <p class="lead">ビジネス英語から日常会話まで、オンラインのマンツーマンで指導します。表現のニュアンスや発音、英語圏のコミュニケーションの慣習も、日本語で説明します</p>
-  <p class="hero-meta">平日 9:00〜17:00（日本時間）　1回50分 6,000円（税込）</p>
+  <p class="hero-meta"><span>平日 9:00〜17:00（日本時間）</span><i aria-hidden="true">｜</i><span>1回50分 6,000円（税込）</span></p>
   <div class="cta"><a class="btn" href="{u('contact/')}">無料カウンセリングに申し込む</a><a class="tlink" href="{u('price/')}">料金を見る</a></div>
  </div>
  <figure class="sample">
@@ -300,7 +309,9 @@ home = f'''<section class="hero"><div class="wrap">
   <p class="sample-en" lang="en">I’d really appreciate your help with this.</p>
   <figcaption>英語に決まった対応表現がない日本語は、場面に応じて言い方を選びます</figcaption>
  </figure>
-</div></section>
+ </div>
+ {SILK}
+</section>
 
 <section class="sec"><div class="wrap">
  <div class="head2">
@@ -319,7 +330,7 @@ home = f'''<section class="hero"><div class="wrap">
  <ul class="svc">{svc}</ul>
 </div></section>
 
-<section class="sec"><div class="wrap tb">
+<section class="sec has-leaf"><img class="sec-leaf" src="{u('assets/img/leaf-b.jpg')}" alt="" width="528" height="336" loading="lazy"><div class="wrap tb">
  <img class="tb-ph" src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254" loading="lazy">
  <div>
   <h2 class="tb-name">{NAME}<span lang="en">Hiroki Takashima</span></h2>
@@ -382,14 +393,15 @@ less = f'''{phead('レッスン内容', '目的・使用場面に応じたレッ
 <section class="sec tight"><div class="wrap">
  <div class="themes">{th}</div>
 </div></section>
-<section class="sec"><div class="wrap">
+<div class="shelf" aria-hidden="true">{SILK}<img class="still" src="{u('assets/img/still.jpg')}" alt="" width="796" height="434" loading="lazy"></div>
+<section class="sec after-shelf"><div class="wrap">
  <div class="head2"><h2>50分のレッスンの流れ</h2><p>実際に話す時間と、理解を深める時間の両方を大切にしています</p></div>
  <div class="bar" role="img" aria-label="50分の時間配分。ウォームアップ10分、ロールプレイ20分、フィードバック・言い換え練習15分、振り返り5分"><div>ウォームアップ</div><div>ロールプレイ</div><div>フィードバック・言い換え練習</div><div>振り返り</div></div>
  <div class="scale" aria-hidden="true"><span style="left:0">0分</span><span style="left:20%">10分</span><span style="left:60%">30分</span><span style="left:90%">45分</span><span style="left:100%">50分</span></div>
  <ol class="steps">{st}</ol>
  <p class="note steps-note">※時間配分は目安です。目的や練習内容に応じて調整します</p>
  <div class="ex">
-  <div><h3>練習の一例：|会議で意見を求められたとき</h3></div>
+  <div><h3>練習の一例：|会議で意見を求められたとき</h3><img class="ex-ph" src="{u('assets/img/note.jpg')}" alt="" width="802" height="318" loading="lazy"></div>
   <div class="conv">
    <div class="q"><p class="who-l">相手</p><p class="en" lang="en">“What’s your take on this?”</p><p class="ja">「これについて、どう思いますか？」</p></div>
    <div class="a"><p class="who-l">あなた</p><p class="en" lang="en">“I’d suggest waiting until Q3. That would give us more time to prepare.”</p><p class="ja">「第3四半期まで待つことを提案します。そうすれば、準備の時間をより多く確保できます」</p></div>
@@ -420,9 +432,9 @@ route = [('フォームからお申し込み', '第3希望までの日時を選�
          ('レッスン開始', '内容と料金をご確認いただいたうえで、初回の日程を決めてレッスンを始めます')]
 rt = ''.join(f'<li><span class="n">{k}</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(route, 1))
 pr = f'''{phead('料金', 'どのレッスン内容も同じ料金です。表示価格はすべて税込です')}
-<section class="sec tight"><div class="wrap">
+<section class="sec tight"><div class="wrap price-grid">
  {plan_table()}
- <dl class="kv">{pf}</dl>
+ <dl class="kv side">{pf}</dl>
 </div></section>
 <section class="sec" id="policy"><div class="wrap">
  <div class="head2"><h2>お支払い・日程の変更</h2></div>
@@ -572,7 +584,7 @@ page('contact/', '無料カウンセリングのお申し込み｜Camino English
 def legal(path, title, inner, desc):
     t = title.replace('|', '')
     page(path, f'{t}｜Camino English', desc,
-         f'{phead(title)}\n<section class="sec tight"><div class="wrap"><div class="legal">{inner}</div></div></section>', path, t)
+         f'{phead(title, leaf=False)}\n<section class="sec tight"><div class="wrap"><div class="legal">{inner}</div></div></section>', path, t)
 
 
 legal('company/', '運営者情報', f'''<dl class="ltable">
