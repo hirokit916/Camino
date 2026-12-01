@@ -298,8 +298,8 @@ home = f'''<section class="hero">
  <img class="hero-ph" src="{u('assets/img/hero.jpg')}" alt="オンラインで英語レッスンを受ける様子" width="1648" height="928" fetchpriority="high">
  <div class="wrap">
  <div class="hero-copy">
-  <h1><span>英語と日本語、両方を母語とする</span><span>講師による英語指導</span></h1>
-  <p class="lead">ビジネス英語から日常会話まで、オンラインのマンツーマンで指導します。表現のニュアンスや発音、英語圏のコミュニケーションの慣習も、日本語で説明します</p>
+  <h1 class="h1-short">オンライン英会話</h1>
+  <p class="lead">社会人のためのマンツーマンレッスン。ビジネス英語から日常会話まで、表現のニュアンスや発音も日本語で説明します</p>
   <p class="hero-meta"><span>平日 9:00〜17:00（日本時間）</span><i aria-hidden="true">｜</i><span>1回50分 6,000円（税込）</span></p>
   <div class="cta"><a class="btn" href="{u('contact/')}">無料カウンセリングに申し込む</a><a class="tlink" href="{u('price/')}">料金を見る</a></div>
  </div>
@@ -316,7 +316,7 @@ home = f'''<section class="hero">
 <section class="sec"><div class="wrap">
  <div class="head2">
   <h2>指導の特長</h2>
-  <p>英語と日本語、双方の言語感覚を活かした指導</p>
+  <p>英語と日本語、両方を母語とする講師による英語指導</p>
  </div>
  <ul class="pillars">{pil}</ul>
  <p class="sec-link"><a class="tlink" href="{u('features/')}">指導の特長を詳しく見る</a></p>
@@ -351,8 +351,8 @@ home = f'''<section class="hero">
 
 {closing()}'''
 
-page('', 'Camino English｜英語と日本語を母語とする講師のマンツーマン英語レッスン',
-     '英語と日本語、両方を母語とする講師による英語指導。ビジネス英語から日常会話まで、表現のニュアンスや発音、英語圏のコミュニケーションの慣習も日本語で説明します。オンライン、平日9:00〜17:00、1回50分・6,000円（税込）',
+page('', 'Camino English｜社会人のためのオンライン英会話（マンツーマン）',
+     '社会人のためのマンツーマンのオンライン英会話。英語と日本語、両方を母語とする講師が指導します。ビジネス英語から日常会話まで、表現のニュアンスや発音、英語圏のコミュニケーションの慣習も日本語で説明します。オンライン、平日9:00〜17:00、1回50分・6,000円（税込）',
      home, ld=[{'@type': 'WebSite', '@id': SITE + BASE + '#website', 'url': SITE + BASE, 'name': 'Camino English', 'inLanguage': 'ja'},
                dict(ORG, description='英語と日本語を母語とする講師によるオンライン・マンツーマン英語レッスン（平日 9:00〜17:00）'),
                {'@type': 'Service', 'name': 'オンライン・マンツーマン英語レッスン', 'provider': {'@id': SITE + BASE + '#org'},
@@ -372,7 +372,7 @@ VIS = {
 }
 fx = ''.join(f'<li id="{k}"><div><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</div><div class="fx-v">{VIS[v]}</div></li>'
              for k, t, _, ps, v in FEATS)
-feat = f'''{phead('指導の特長', '英語と日本語、双方の言語感覚を活かした指導')}
+feat = f'''{phead('指導の特長', '英語と日本語、両方を母語とする講師による英語指導')}
 <section class="sec tight"><div class="wrap">
  <ul class="fx">{fx}</ul>
 </div></section>
@@ -673,7 +673,8 @@ pages = [''] + [h for h, _ in TABS] + ['contact/'] + [h for h, _ in LEGAL]
 sm_path = os.path.join(ROOT, 'sitemap.xml')
 sm = open(sm_path, encoding='utf-8').read()
 sm = re.sub(r'<url><loc>https://caminotutor\.com/english/[^<]*</loc>.*?</url>\n', '', sm)
-entries = ''.join(f'<url><loc>{SITE}{u(p)}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for p in pages)
+PUBLIC = False  # set True when Camino English goes live again (also remove 'english' from .vercelignore)
+entries = ''.join(f'<url><loc>{SITE}{u(p)}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for p in pages) if PUBLIC else ''
 sm = sm.replace('</urlset>', entries + '</urlset>')
 with open(sm_path, 'w', encoding='utf-8') as f:
     f.write(sm)
