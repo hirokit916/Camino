@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, 'english')
 IMG = os.path.join(OUT, 'assets', 'img')
 SITE = 'https://caminotutor.com'
 BASE = '/english/'
-LASTMOD = '2026-11-30'
+LASTMOD = '2026-12-01'
 ASSET_V = '20261129'
 
 TABS = [('features/', '指導の特長'), ('lessons/', 'レッスン内容'), ('tutor/', '講師紹介'),
@@ -190,7 +190,7 @@ SILK = '<div class="silk" aria-hidden="true"></div>'
 
 def closing():
     return f'''<section class="closing">{SILK}
- <img class="cl-ph" src="{u('assets/img/desk.jpg')}" alt="" width="816" height="448" loading="lazy">
+ <img class="cl-ph" src="{u('assets/img/desk.jpg')}" alt="" width="685" height="272" loading="lazy">
  <div class="wrap"><div class="in">
   <h2>無料カウンセリング</h2>
   <p>現在の英語力、学習目的、英語を使用する場面などをお伺いします。30分のオンライン相談を通じて、レッスン内容や受講方法をご案内します</p>
@@ -295,7 +295,7 @@ pil = ''.join(f'<li><h3>{t}</h3><p>{h}</p></li>' for k, t, h, _, _ in FEATS if h
 svc = ''.join(f'<li><a href="{u("lessons/")}#{k}"><span class="en" lang="en">{e}</span><span class="ja">{w}</span></a></li>' for k, e, w, _ in THEMES)
 
 home = f'''<section class="hero">
- <img class="hero-ph" src="{u('assets/img/hero.jpg')}" alt="受講者と英語で会話する講師" width="1316" height="1320" fetchpriority="high">
+ <img class="hero-ph" src="{u('assets/img/hero.jpg')}" alt="オンラインで英語レッスンを受ける様子" width="1648" height="928" fetchpriority="high">
  <div class="wrap">
  <div class="hero-copy">
   <h1><span>英語と日本語、両方を母語とする</span><span>講師による英語指導</span></h1>
@@ -401,7 +401,7 @@ less = f'''{phead('レッスン内容', '目的・使用場面に応じたレッ
  <ol class="steps">{st}</ol>
  <p class="note steps-note">※時間配分は目安です。目的や練習内容に応じて調整します</p>
  <div class="ex">
-  <div><h3>練習の一例：|会議で意見を求められたとき</h3><img class="ex-ph" src="{u('assets/img/note.jpg')}" alt="" width="802" height="318" loading="lazy"></div>
+  <div><h3>練習の一例：|会議で意見を求められたとき</h3><img class="ex-ph" src="{u('assets/img/note.jpg')}" alt="" width="698" height="288" loading="lazy"></div>
   <div class="conv">
    <div class="q"><p class="who-l">相手</p><p class="en" lang="en">“What’s your take on this?”</p><p class="ja">「これについて、どう思いますか？」</p></div>
    <div class="a"><p class="who-l">あなた</p><p class="en" lang="en">“I’d suggest waiting until Q3. That would give us more time to prepare.”</p><p class="ja">「第3四半期まで待つことを提案します。そうすれば、準備の時間をより多く確保できます」</p></div>
