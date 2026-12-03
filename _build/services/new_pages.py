@@ -159,20 +159,33 @@ NAV_GROUPS = [
 
 
 def subnav(cur):
-    """Service sub-nav grouped by audience, in the same order as the home page plan tabs."""
-    out = []
-    for label, links in NAV_GROUPS:
-        out.append(f'<span class="gl">{label}</span>')
-        for name, slug in links:
-            on = ' class="on" aria-current="page"' if slug == cur else ''
-            out.append(f'<a href="/services/{slug}/"{on}>{name}</a>')
-    return '<nav class="toc gnav" aria-label="サービス"><div class="toc-in">' + ''.join(out) + '</div></nav>'
+    """Two-row service nav: audiences on top, that audience's plans below.
+
+    Tapping an audience switches the lower row without leaving the page; without
+    JavaScript it links to the audience's first page.
+    """
+    gi = next(n for n, (_, links) in enumerate(NAV_GROUPS) if any(sl == cur for _, sl in links))
+    top, rows = [], []
+    for n, (label, links) in enumerate(NAV_GROUPS):
+        on = ' class="on" aria-current="true"' if n == gi else ''
+        top.append(f'<a href="/services/{links[0][1]}/" data-g="{n}"{on}>{label}</a>')
+        items = ''.join(f'<a href="/services/{sl}/"' + (' class="on" aria-current="page"' if sl == cur else '') + f'>{name}</a>'
+                        for name, sl in links)
+        rows.append(f'<div class="toc-in gn-p" data-g="{n}"' + ('' if n == gi else ' hidden') + f'>{items}</div>')
+    js = ('<script>document.querySelectorAll(".gnav .gn-a a").forEach(function(a){a.addEventListener("click",function(e){'
+          'e.preventDefault();var g=a.dataset.g;document.querySelectorAll(".gnav .gn-a a").forEach(function(b){'
+          'var on=b===a;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});'
+          'document.querySelectorAll(".gnav .gn-p").forEach(function(r){r.hidden=r.dataset.g!==g})})})</script>')
+    return ('<nav class="toc gnav" aria-label="サービス"><div class="toc-in gn-a">' + ''.join(top) + '</div>'
+            + ''.join(rows) + '</nav>' + js)
 
 
 ENT_CSS = ('<style>'
-  '.gnav .gl{letter-spacing:.06em;text-transform:none}'
-  '.gnav .gl:not(:first-child){margin-left:8px;padding-left:14px;border-left:1px solid var(--rule,#d8e0ee)}'
-  '@media(min-width:901px){.gnav .toc-in{gap:2px;max-width:1240px;padding-left:20px;padding-right:20px}.gnav a{padding:6px 10px}}'
+  '.gnav .gn-a{padding-bottom:4px}'
+  '.gnav .gn-a a{font-size:14px;font-weight:600;color:var(--navy,#0b1f4b)}'
+  '.gnav .gn-p{padding-top:4px;border-top:1px solid var(--line,#e3e8f1)}'
+  '.gnav .gn-p[hidden]{display:none}'
+  '.gnav .gn-p a{font-size:13px}'
   '.phero{position:relative;overflow:hidden}'
   '.ent-mark{position:absolute;right:max(60px,calc((100vw - 1180px)/2 + 76px));top:50%;transform:translateY(-50%);width:128px;height:128px;color:var(--c);opacity:.55;stroke-width:1.1}'
   '.ent-mark-c{position:absolute;right:max(20px,calc((100vw - 1180px)/2 + 30px));top:50%;transform:translateY(-50%);width:220px;height:220px;border-radius:50%;background:var(--ct);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}'
