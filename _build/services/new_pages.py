@@ -150,7 +150,29 @@ PAGES = [
          ('報告書','話し合った内容、確認事項、今後の対応方針を報告書にまとめて共有します','letter')]),
 ]
 
+NAV_GROUPS = [
+ ('インター生', [('IB', 'ib'), ('IGCSE・A Level', 'igcse-a-level'), ('AP', 'ap')]),
+ ('帰国子女', [('英語指導・英会話', 'english'), ('インター受験対策', 'international-school-admissions')]),
+ ('保護者の方', [('保護者の相談', 'consultation'), ('インター受験相談', 'admissions-consultation'), ('面談の同席', 'parent-conference')]),
+ ('資格対策', [('英語資格', 'english-tests')]),
+]
+
+
+def subnav(cur):
+    """Service sub-nav grouped by audience, in the same order as the home page plan tabs."""
+    out = []
+    for label, links in NAV_GROUPS:
+        out.append(f'<span class="gl">{label}</span>')
+        for name, slug in links:
+            on = ' class="on" aria-current="page"' if slug == cur else ''
+            out.append(f'<a href="/services/{slug}/"{on}>{name}</a>')
+    return '<nav class="toc gnav" aria-label="サービス"><div class="toc-in">' + ''.join(out) + '</div></nav>'
+
+
 ENT_CSS = ('<style>'
+  '.gnav .gl{letter-spacing:.06em;text-transform:none}'
+  '.gnav .gl:not(:first-child){margin-left:8px;padding-left:14px;border-left:1px solid var(--rule,#d8e0ee)}'
+  '@media(min-width:901px){.gnav .toc-in{gap:2px;max-width:1240px;padding-left:20px;padding-right:20px}.gnav a{padding:6px 10px}}'
   '.phero{position:relative;overflow:hidden}'
   '.ent-mark{position:absolute;right:max(60px,calc((100vw - 1180px)/2 + 76px));top:50%;transform:translateY(-50%);width:128px;height:128px;color:var(--c);opacity:.55;stroke-width:1.1}'
   '.ent-mark-c{position:absolute;right:max(20px,calc((100vw - 1180px)/2 + 30px));top:50%;transform:translateY(-50%);width:220px;height:220px;border-radius:50%;background:var(--ct);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}'
@@ -231,8 +253,7 @@ def build(p):
     s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(p['title']), s, count=1)
     s = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + esc(p['title']), s, count=1)
     s = s.replace(f'{SITE}/services/english-tests/', url)
-    s = s.replace(' class="on" aria-current="page"', '')
-    s = s.replace(f'<a href="/services/{p["slug"]}/">', f'<a href="/services/{p["slug"]}/" class="on" aria-current="page">', 1)
+    s = re.sub(r'<nav class="toc gnav" aria-label="サービス">.*?</nav>', lambda m: subnav(p['slug']), s, count=1, flags=re.S)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', 'name': p['h1'], 'description': p['desc'], 'inLanguage': 'ja', 'url': url,
          'isPartOf': {'@id': f'{SITE}/#website'}, 'dateModified': TODAY},
