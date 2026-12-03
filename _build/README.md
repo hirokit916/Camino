@@ -43,6 +43,10 @@ python3 _build/run.py
 
 編集したら `python3 _build/run.py` を実行し、`git diff` で確認してからアップロードします。
 
+## サービスページ（2026年12月に追加した3ページ）
+
+`/services/english/`（英語指導・英会話）、`/services/international-school-admissions/`（インター受験対策）、`/services/admissions-consultation/`（インター受験相談）は `services/new_pages.py` が作ります。文章や料金はこのファイルを編集して `python3 _build/services/new_pages.py` を実行します（この3ページだけを作り直し、sitemap.xml と /services/ の一覧にも追加します）。
+
 ## 使ってはいけないもの
 
 - `subj/build_subjects.py` と `subj/build_services.py` は、ページを一から作り直す古い生成スクリプトです。
