@@ -118,7 +118,7 @@ def build(p):
         sb = f'<p class="step-sub">{sub}</p>' if sub else ''
         body += f'<div class="step" id="{sid}"><span class="step-n">{k}</span><div><h3>{h}</h3>{sb}</div></div>{inner}'
         if sid == 'price':
-            body += f'<p class="to-plan"><a class="btn btn-or" href="/#{p["plan"]}">プランを見て申し込む</a></p>'
+            body += f'<p class="to-plan" style="margin-top:22px"><a class="btn btn-or" href="/#{p["plan"]}">プランを見て申し込む</a></p>'
     faq = ''.join(f'<details><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in p['faq'])
     nx = ''.join(f'<a href="{h}"{" class=\"main\"" if i == 0 else ""} style="--k:{c}">{"<span class=\"tg\">次に読む</span>" if i == 0 else ""}<b>{b}</b><span class="d">{d}</span><span class="go">詳しく見る →</span></a>'
                  for i, (h, b, d) in enumerate(p['nxt']))
