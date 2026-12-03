@@ -74,7 +74,7 @@ AREA = ('<div class="ent-areabox">'
 PAGES = [
  dict(plan='plan-kikoku', slug='english', color='#8a5a2b', tint='#f6efe7', crumb='英語指導・英会話',
   title='英語指導・英会話｜フォニックス・発音・学校の英語授業｜神戸・芦屋・西宮・オンライン｜Camino',
-  h1='英語指導・英会話',
+  h1='英語指導・|英会話',
   desc='神戸・芦屋・西宮・大阪で、小学生から高校生までの英語指導・英会話を行う家庭教師。英語と日本語の両方を母語とするバイリンガル講師が、フォニックス・発音・スペリングから、学校の英語の授業や定期テスト、英会話まで、マンツーマンで指導します。日本の学校に通うお子さまも対象。英語以外の教科は扱っていません。オンライン対応',
   lead='神戸・芦屋・西宮・大阪で、小学生から高校生までの英語指導・英会話を行う家庭教師です。英語と日本語の両方を母語とするバイリンガル講師が、マンツーマンで指導します。日本の学校に通うお子さま、帰国子女やインター生など、英語を伸ばしたいお子さまが対象です。指導は英語のみで、英語以外の教科は扱っておりません',
   hero='chat', items=[('フォニックス','文字と音のつながり','aa'),('発音','口や舌の動かし方、アクセント、イントネーション','wave'),('スペリング・語彙','音とつづりの規則、使える語彙','pencil'),
@@ -98,7 +98,7 @@ PAGES = [
   card=('保護者の方','インター受験相談','出願準備・面接・アプリケーションレター。60分¥5,000')),
  dict(plan='plan-tutor', slug='ib', color='#1d5bd8', tint='#eaf1fd', crumb='IB（国際バカロレア）の家庭教師',
   title='国際バカロレア（IB）の家庭教師｜DP・MYP・PYP、IA・EE・TOKまで｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
-  h1='IB（国際バカロレア）の家庭教師',
+  h1='IB（国際バカロレア）|の家庭教師',
   desc='神戸・芦屋・西宮・大阪で、国際バカロレア（IB）のDP・MYP・PYPを指導する家庭教師。IBディプロマを取得したインター卒業生の講師が、各科目の授業の理解と試験対策、IA・EE・TOKの進め方まで、日英バイリンガルでサポートします。オンラインにも対応。初回60分無料',
   lead='神戸・芦屋・西宮・大阪で、国際バカロレア（IB）のDP・MYP・PYPを指導する家庭教師です。講師は、インターナショナルスクールでIBディプロマを取得したインター卒業生です。DPの各科目の授業と試験対策に加えて、IA・EE・TOKなど、IB特有の課題の進め方もサポートします。MYP・PYPの授業にも対応します',
   hero='globe', items=[('DPの各科目','授業内容の理解、過去問演習、評価規準にもとづく答案の見直し','book'),('IA（内部評価）','テーマ選び、研究課題の絞り込み、レポートの構成','search'),
@@ -107,7 +107,7 @@ PAGES = [
   subjects=[('IB DP', [('/subjects/ib/mathematics-analysis-and-approaches/', 'IB 数学 AA', 'Mathematics: analysis and approaches'), ('/subjects/ib/mathematics-applications-and-interpretation/', 'IB 数学 AI', 'Mathematics: applications and interpretation'), ('/subjects/ib/physics/', 'IB 物理', 'Physics'), ('/subjects/ib/chemistry/', 'IB 化学', 'Chemistry'), ('/subjects/ib/biology/', 'IB 生物', 'Biology'), ('/subjects/ib/environmental-systems-and-societies/', 'IB 環境システムと社会', 'Environmental systems and societies'), ('/subjects/ib/computer-science/', 'IB コンピュータサイエンス', 'Computer science'), ('/subjects/ib/english-a-language-and-literature/', 'IB 英語A：言語と文学', 'English A: language and literature'), ('/subjects/ib/english-a-literature/', 'IB 英語A：文学', 'English A: literature'), ('/subjects/ib/japanese-a/', 'IB 日本語A（国語）', 'Japanese A: language and literature / literature'), ('/subjects/ib/english-b/', 'IB 英語B', 'English B'), ('/subjects/ib/japanese-b/', 'IB 日本語B', 'Japanese B'), ('/subjects/ib/economics/', 'IB 経済', 'Economics'), ('/subjects/ib/business-management/', 'IB ビジネス・マネジメント', 'Business management'), ('/subjects/ib/history/', 'IB 歴史', 'History'), ('/subjects/ib/geography/', 'IB 地理', 'Geography'), ('/subjects/ib/psychology/', 'IB 心理学', 'Psychology'), ('/subjects/ib/global-politics/', 'IB グローバル政治', 'Global politics')])], subj_h2='対応科目（IB DP）'),
  dict(plan='plan-tutor', slug='igcse-a-level', color='#1d5bd8', tint='#eaf1fd', crumb='IGCSE・A Levelの家庭教師',
   title='IGCSE・A Levelの家庭教師｜Cambridgeの全科目対策｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
-  h1='IGCSE・A Level（Cambridge）の家庭教師',
+  h1='IGCSE・A Level|（Cambridge）|の家庭教師',
   desc='神戸・芦屋・西宮・大阪で、Cambridge IGCSE・AS & A Levelを指導する家庭教師。インター卒業生の講師が、各科目の授業の理解、コースワーク、過去問（past papers）と採点基準（mark scheme）を使った試験対策まで、日英バイリンガルでサポートします。オンラインにも対応。初回60分無料',
   lead='神戸・芦屋・西宮・大阪で、Cambridge IGCSE・AS & A Levelを指導する家庭教師です。ブリティッシュ系のインターで学ぶIGCSE・A Levelの授業と試験対策を行います。Cambridgeの試験は、過去問（past papers）と採点基準（mark scheme）を使った練習が得点に直結するため、答案の書き方まで丁寧に見ていきます',
   hero='clip', items=[('授業の理解','学校で習った単元を、日本語と英語で解説','book'),('過去問演習','past papersを使い、mark schemeにもとづいて答案を見直します','clip'),
@@ -116,7 +116,7 @@ PAGES = [
   subjects=[('IGCSE', [('/subjects/igcse/mathematics-0580/', 'IGCSE 数学', 'Mathematics'), ('/subjects/igcse/additional-mathematics-0606/', 'IGCSE 上級数学', 'Additional Mathematics'), ('/subjects/igcse/physics-0625/', 'IGCSE 物理', 'Physics'), ('/subjects/igcse/chemistry-0620/', 'IGCSE 化学', 'Chemistry'), ('/subjects/igcse/biology-0610/', 'IGCSE 生物', 'Biology'), ('/subjects/igcse/co-ordinated-sciences-0654/', 'IGCSE 理科（ダブル・アワード）', 'Co-ordinated Sciences (Double Award)'), ('/subjects/igcse/combined-science-0653/', 'IGCSE 理科（シングル・アワード）', 'Combined Science'), ('/subjects/igcse/first-language-english-0500/', 'IGCSE 英語（第一言語）', 'First Language English'), ('/subjects/igcse/literature-in-english-0475/', 'IGCSE 英文学', 'Literature in English'), ('/subjects/igcse/economics-0455/', 'IGCSE 経済', 'Economics'), ('/subjects/igcse/business-0264/', 'IGCSE ビジネス', 'Business'), ('/subjects/igcse/computer-science-0478/', 'IGCSE コンピュータサイエンス', 'Computer Science'), ('/subjects/igcse/geography-0460/', 'IGCSE 地理', 'Geography'), ('/subjects/igcse/history-0470/', 'IGCSE 歴史', 'History')]), ('A Level', [('/subjects/a-level/mathematics-9709/', 'A Level 数学', 'Mathematics'), ('/subjects/a-level/further-mathematics-9231/', 'A Level 上級数学', 'Further Mathematics'), ('/subjects/a-level/physics-9702/', 'A Level 物理', 'Physics'), ('/subjects/a-level/chemistry-9701/', 'A Level 化学', 'Chemistry'), ('/subjects/a-level/biology-9700/', 'A Level 生物', 'Biology'), ('/subjects/a-level/economics-9708/', 'A Level 経済', 'Economics'), ('/subjects/a-level/business-9609/', 'A Level ビジネス', 'Business'), ('/subjects/a-level/computer-science-9618/', 'A Level コンピュータサイエンス', 'Computer Science'), ('/subjects/a-level/english-language-9093/', 'A Level 英語（言語）', 'English Language'), ('/subjects/a-level/literature-in-english-9695/', 'A Level 英文学', 'Literature in English'), ('/subjects/a-level/psychology-9990/', 'A Level 心理学', 'Psychology'), ('/subjects/a-level/geography-9696/', 'A Level 地理', 'Geography'), ('/subjects/a-level/history-9489/', 'A Level 歴史', 'History')])], subj_h2='対応科目'),
  dict(plan='plan-tutor', slug='ap', color='#1d5bd8', tint='#eaf1fd', crumb='APの家庭教師',
   title='APの家庭教師｜AP各科目の授業と5月の試験対策｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
-  h1='AP（アドバンスト・プレースメント）の家庭教師',
+  h1='AP（アドバンスト・|プレースメント）|の家庭教師',
   desc='神戸・芦屋・西宮・大阪で、AP（アドバンスト・プレースメント）を指導する家庭教師。インター卒業生の講師が、AP各科目の授業の理解から、5月の試験に向けた過去の記述問題（free-response questions）の演習まで、日英バイリンガルでサポートします。オンラインにも対応。初回60分無料',
   lead='神戸・芦屋・西宮・大阪で、AP（アドバンスト・プレースメント）を指導する家庭教師です。アメリカン系のインターで学ぶAPの授業と、毎年5月の試験の対策を行います。APの試験は選択問題と記述問題で構成され、記述ではCollege Boardの採点基準にそった答え方が求められます',
   hero='steps', items=[('授業の理解','大学1年生レベルの内容を、日本語と英語で解説','book'),('記述問題の対策','College Boardが公開している過去の free-response questions と採点基準を使った練習','clip'),
@@ -125,7 +125,7 @@ PAGES = [
   subjects=[('AP', [('/subjects/ap/calculus-ab/', 'AP 微積分AB', 'Calculus AB'), ('/subjects/ap/calculus-bc/', 'AP 微積分BC', 'Calculus BC'), ('/subjects/ap/precalculus/', 'AP プレカルキュラス', 'Precalculus'), ('/subjects/ap/statistics/', 'AP 統計', 'Statistics'), ('/subjects/ap/physics-1/', 'AP 物理1', 'Physics 1: Algebra-Based'), ('/subjects/ap/physics-c-mechanics/', 'AP 物理C：力学', 'Physics C: Mechanics'), ('/subjects/ap/chemistry/', 'AP 化学', 'Chemistry'), ('/subjects/ap/biology/', 'AP 生物', 'Biology'), ('/subjects/ap/environmental-science/', 'AP 環境科学', 'Environmental Science'), ('/subjects/ap/computer-science-a/', 'AP コンピュータサイエンスA', 'Computer Science A'), ('/subjects/ap/english-language/', 'AP 英語（言語と作文）', 'English Language and Composition'), ('/subjects/ap/english-literature/', 'AP 英文学', 'English Literature and Composition'), ('/subjects/ap/us-history/', 'AP アメリカ史', 'United States History'), ('/subjects/ap/world-history/', 'AP 世界史：近現代', 'World History: Modern'), ('/subjects/ap/macroeconomics/', 'AP マクロ経済', 'Macroeconomics'), ('/subjects/ap/microeconomics/', 'AP ミクロ経済', 'Microeconomics'), ('/subjects/ap/psychology/', 'AP 心理学', 'Psychology'), ('/subjects/ap/japanese/', 'AP 日本語と日本文化', 'Japanese Language and Culture')])], subj_h2='対応科目'),
  dict(plan='plan-test', slug='english-tests', color='#1d5bd8', tint='#eaf1fd', crumb='英語資格試験の対策',
   title='英検・TOEFL・IELTS・TOEIC対策の個別指導｜大人も受講可｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
-  h1='英検・TOEFL・IELTS・TOEIC対策',
+  h1='英検・TOEFL・|IELTS・TOEIC対策',
   desc='神戸・芦屋・西宮・大阪で、英検・TOEFL iBT・IELTS・TOEICの個別対策。各試験の出題形式と評価基準をふまえて、現在の得点と技能別の課題を分析し、目標スコアに向けて重点的に指導します。インター生・帰国子女のほか、大人の方も受講いただけます。オンライン対応。初回60分無料',
   lead='神戸・芦屋・西宮・大阪で、英検・TOEFL・IELTS・TOEICの個別対策を行います。目標スコアや現在の英語力に応じて、各試験の出題形式や評価基準をふまえ、現在の得点と技能別の課題を分析し、優先的に取り組むべき分野を明確にして指導します。お子さんだけでなく、大人の方も受講いただけます',
   hero='target', items=[('現状の分析','直近のスコアや模試から、技能別の課題を整理','search'),('重点指導','目標に対して伸ばしやすい分野から優先的に練習','target'),
@@ -133,7 +133,7 @@ PAGES = [
   subjects=[('', [('/column/english/eiken/', '英検', '8つの級・CSEスコア・試験日程'), ('/column/english/toefl/', 'TOEFL iBT', '2026年からの新形式・1〜6のスコア'), ('/column/english/ielts/', 'IELTS', 'AcademicとGeneral Training・バンドスコア'), ('/column/english/toeic/', 'TOEIC L&R', '構成・スコア・公開テスト日程')])], subj_h2='対応する試験'),
  dict(plan='plan-ib', slug='consultation', color='#0f6b70', tint='#e9f4f3', crumb='インター保護者の個別相談', h2='ご相談内容',
   title='インター保護者の個別相談｜学習・カリキュラム・大学進学・就活｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
-  h1='インター保護者の個別相談',
+  h1='インター保護者の|個別相談',
   desc='インターナショナルスクールに通うお子さんの保護者の方のための個別相談。日々の学習やカリキュラム・科目選択、国内外の大学進学、就職活動まで、インター卒業生の講師が疑問を整理し、今後の方針を一緒に考えます。神戸・芦屋・西宮・大阪・オンライン。15分の無料電話相談あり',
   lead='インターナショナルスクールでの学習・カリキュラム・進路選択について、保護者の方が抱える疑問や課題を整理し、今後の方針や具体的な対応策を一緒に検討します。まずは15分の無料電話相談からご利用いただけます',
   hero='people', cta2=('無料電話相談', '/#contact'),
@@ -142,7 +142,7 @@ PAGES = [
          ('就職活動・キャリア','国内外の就職活動の進め方、英語面接・エントリーシートの準備、業界・企業選び','brief')]),
  dict(plan='plan-pc', slug='parent-conference', color='#0f6b70', tint='#e9f4f3', crumb='ペアレント・カンファレンス', h2='サポート内容',
   title='インターの保護者面談に同席・代理出席｜ペアレント・カンファレンス｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
-  h1='保護者面談の同席・代理出席（ペアレント・カンファレンス）',
+  h1='保護者面談の|同席・代理出席|（ペアレント・|カンファレンス）',
   desc='インターナショナルスクールの保護者面談（ペアレント・カンファレンス）への同席・代理出席。英語での先生とのやりとりをはじめ、授業の進捗や学習状況、学校生活の確認まで、ご家庭のご要望に応じて対応し、内容を報告書にまとめて共有します。神戸・芦屋・西宮・大阪・オンライン',
   lead='インターナショナルスクールの保護者面談において、学校とご家庭との円滑なコミュニケーションをサポートします。英語での先生とのやりとりをはじめ、授業の進捗や学習状況、学校生活に関する確認など、ご家庭のご要望に応じて対応します',
   hero='school', cta2=('お問い合わせ', '/#contact'),
@@ -178,6 +178,8 @@ ENT_CSS = ('<style>'
   '.ent-mark-c{position:absolute;right:max(20px,calc((100vw - 1180px)/2 + 30px));top:50%;transform:translateY(-50%);width:220px;height:220px;border-radius:50%;background:var(--ct);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}'
   '.phero .lead{max-width:min(760px,calc(100% - 280px))}'
   '.phero .wrap{position:relative;z-index:1}'
+  '.phero h1 .nb{display:inline-block}'
+  '@media(max-width:640px){.phero h1{font-size:min(30px,7.6vw)}}'
   '.ent>*{max-width:860px}'
   '.ent h2{display:flex;align-items:center;gap:14px;margin:4px 0 0;font-size:19px;font-weight:600}'
   '.ent h2::before{content:"";width:28px;height:2px;background:var(--c)}'
@@ -255,7 +257,7 @@ def build(p):
     s = s.replace(f'{SITE}/services/english-tests/', url)
     s = re.sub(r'<nav class="toc gnav" aria-label="サービス">.*?</nav>', lambda m: subnav(p['slug']), s, count=1, flags=re.S)
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebPage', 'name': p['h1'], 'description': p['desc'], 'inLanguage': 'ja', 'url': url,
+        {'@type': 'WebPage', 'name': p['h1'].replace('|', ''), 'description': p['desc'], 'inLanguage': 'ja', 'url': url,
          'isPartOf': {'@id': f'{SITE}/#website'}, 'dateModified': TODAY},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Camino', 'item': f'{SITE}/'},
@@ -280,7 +282,7 @@ def build(p):
   <span class="ent-mark-c" aria-hidden="true"></span>{svg(p['hero'], 230, 'ent-mark')}
   <div class="wrap">
     <div class="crumb"><a href="/">Camino</a><span>›</span><span>{p['crumb']}</span></div>
-    <div class="ph"><h1><small>サービス</small>{p['h1']}</h1></div>
+    <div class="ph"><h1><small>サービス</small>{''.join(f'<span class="nb">{x}</span>' for x in p['h1'].split('|'))}</h1></div>
     <p class="lead">{p['lead']}</p>
     {cta}
   </div>
