@@ -45,7 +45,7 @@ python3 _build/run.py
 
 ## サービスページ（2026年12月に追加した3ページ）
 
-`/services/english/`（英語指導・英会話）、`/services/international-school-admissions/`（インター受験対策）、`/services/admissions-consultation/`（インター受験相談）は `services/new_pages.py` が作ります。文章や料金はこのファイルを編集して `python3 _build/services/new_pages.py` を実行します（この3ページだけを作り直し、sitemap.xml にも追加します）。
+`/services/` の9ページはすべて `services/new_pages.py` が作ります（ひな形は `services/template.html`）。内容は「リード＋ボタン（料金・プラン／無料体験など）、指導内容、対応科目、対応エリア」だけで、料金・目次・FAQは載せません。文章を変えるときはこのファイルを編集して `python3 _build/services/new_pages.py` を実行します。路線図・市区・駅の一覧はトップページから毎回コピーします。
 
 ## 使ってはいけないもの
 
@@ -92,6 +92,6 @@ python3 _build/english/build.py
 - 波の模様は `english/assets/img/silk.svg` です。
 - 祝日の一覧（`site.js` の `HOLI`）は2027年末までです。2028年分は2027年中に追加します。
 
-`/services/international-school/`（インター生・帰国子女の家庭教師）は廃止しました。旧URLは vercel.json でトップの料金（/#plan-tutor）へ転送し、各ページのリンクも /#plan-tutor に向けています。`build_services.py` を `--force` で動かすとこのページが復活するので注意してください。
+`/services/international-school/`（インター生・帰国子女の家庭教師）は廃止しました。旧URLは vercel.json でトップの料金（/#plan-tutor）へ転送し、各ページのリンクも /#plan-tutor に向けています。`build_services.py` は古い形式でページを上書きするので、`--force` で動かさないでください。
 
 `/services/`（サービス一覧）も廃止しました。トップの料金（/#fees）へ転送し、サブナビの「すべて」と各ページのリンクも /#fees に向けています。パンくずは「Camino › ページ名」の2段です。
