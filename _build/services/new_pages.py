@@ -151,10 +151,9 @@ PAGES = [
 ]
 
 NAV_GROUPS = [
- ('インター生', [('IB', 'ib'), ('IGCSE・A Level', 'igcse-a-level'), ('AP', 'ap')]),
- ('帰国子女', [('英語指導・英会話', 'english'), ('インター受験対策', 'international-school-admissions')]),
+ ('インター生', [('IB', 'ib'), ('IGCSE・A Level', 'igcse-a-level'), ('AP', 'ap'), ('英語資格', 'english-tests')]),
+ ('帰国子女・日本の一般校生', [('英語指導・英会話', 'english'), ('インター受験対策', 'international-school-admissions'), ('英語資格', 'english-tests')]),
  ('保護者の方', [('保護者の相談', 'consultation'), ('インター受験相談', 'admissions-consultation'), ('面談の同席', 'parent-conference')]),
- ('資格対策', [('英語資格', 'english-tests')]),
 ]
 
 
@@ -165,13 +164,13 @@ def subnav(cur):
     JavaScript it links to the audience's first page.
     """
     gi = next(n for n, (_, links) in enumerate(NAV_GROUPS) if any(sl == cur for _, sl in links))
-    top, rows = [], []
+    top, rows = ['<span class="gl">対象</span>'], []
     for n, (label, links) in enumerate(NAV_GROUPS):
         on = ' class="on" aria-current="true"' if n == gi else ''
         top.append(f'<a href="/services/{links[0][1]}/" data-g="{n}"{on}>{label}</a>')
         items = ''.join(f'<a href="/services/{sl}/"' + (' class="on" aria-current="page"' if sl == cur else '') + f'>{name}</a>'
                         for name, sl in links)
-        rows.append(f'<div class="toc-in gn-p" data-g="{n}"' + ('' if n == gi else ' hidden') + f'>{items}</div>')
+        rows.append(f'<div class="toc-in gn-p" data-g="{n}"' + ('' if n == gi else ' hidden') + f'><span class="gl">サービス</span>{items}</div>')
     js = ('<script>document.querySelectorAll(".gnav .gn-a a").forEach(function(a){a.addEventListener("click",function(e){'
           'e.preventDefault();var g=a.dataset.g;document.querySelectorAll(".gnav .gn-a a").forEach(function(b){'
           'var on=b===a;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});'
@@ -182,6 +181,8 @@ def subnav(cur):
 
 ENT_CSS = ('<style>'
   '.gnav .gn-a{padding-bottom:4px}'
+  '.gnav .gl{min-width:5.2em;letter-spacing:.08em;text-transform:none;font-family:inherit;font-size:11.5px}'
+  '@media(max-width:640px){.gnav .toc-in{padding-left:10px;padding-right:10px;gap:2px}.gnav .gl{min-width:4.6em;font-size:11px;padding-right:2px;position:sticky;left:-10px;z-index:1;background:#faf8f4;align-self:stretch;display:flex;align-items:center}.gnav .gn-a a{font-size:12.5px;padding:5px 8px}.gnav .gn-p a{padding:5px 9px}}'
   '.gnav .gn-a a{font-size:14px;font-weight:600;color:var(--navy,#0b1f4b)}'
   '.gnav .gn-p{padding-top:4px;border-top:1px solid var(--line,#e3e8f1)}'
   '.gnav .gn-p[hidden]{display:none}'
