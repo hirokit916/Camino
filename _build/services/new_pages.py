@@ -51,6 +51,14 @@ def _route_map():
     return h[a:b].replace('<svg class="amap"', '<svg class="amap" aria-hidden="true" focusable="false"', 1)
 
 
+
+def _stations():
+    """The city and station lists from the home page (#area), copied as they are."""
+    h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    a = h.index('<div class="area-cities">'); b = h.index('<p class="area-note">', a)
+    return '<div class="ent-st">' + h[a:b] + '</div>'
+
+
 AREA = ('<div class="ent-areabox">'
         '<ul class="ent-where">'
         '<li><span class="ent-ic">' + svg('pin') + '</span><b>対面授業</b><span class="d">神戸・芦屋・西宮・大阪</span></li>'
@@ -100,7 +108,27 @@ ENT_CSS = ('<style>'
   '.ent-list li:hover .ent-ic{transform:scale(1.06)}'
   '.ent-list b{font-weight:600;font-size:15.5px;line-height:1.55;color:var(--navy,#0b1f4b);align-self:end}'
   '.ent-list span.d{font-size:13.5px;line-height:1.7;color:var(--soft,#5c6984);align-self:start}'
-  '.ent-areabox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;align-items:stretch;margin-top:40px;max-width:none!important;background:#fff;border:1px solid #dbe5f4;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -40px rgba(11,31,75,.45)}'
+  '.ent h2.ent-h2a{margin-top:64px}'
+  '.ent-st{max-width:none!important;margin-top:8px}'
+  '.area-cities{margin:40px 0 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 40px;align-items:start}'
+  '.area-cities h3,.area-sth{font-family:var(--mincho,serif);font-size:20px;font-weight:600;color:#0b1f4b;margin:0}'
+  '.am-cities{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 30px}'
+  '.am-cities li{font-size:16px;color:#0b1f4b}.am-cities li b{font-weight:600}'
+  '.am-cities li span{display:block;font-size:13px;color:#5c6984;margin-top:3px;line-height:1.6}'
+  '.am-cities li:has(span){flex-basis:100%}'
+  '.area-sth{margin:44px 0 18px}'
+  '.sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}'
+  '.sl-col{background:#fff;border:1px solid #dbe5f4;border-radius:18px;padding:24px 24px 10px}'
+  '.sl-col h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--mincho,serif);font-size:21px;font-weight:600;color:#0b1f4b}'
+  '.sl-col h3 i{display:inline-block;width:26px;height:6px;border-radius:3px}'
+  '.sl-jr h3 i{background:#1d5bd8}.sl-hk h3 i{background:#0b1f4b}.sl-hs h3 i{background:#5aa0e6}'
+  '.sl-line{margin:0 0 16px}'
+  '.sl-line h4{margin:0 0 7px;font-size:14px;font-weight:600;color:#0b1f4b;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}'
+  '.sl-line h4 small{font-size:12.5px;font-weight:400;color:#5c6984}'
+  '.sl-line ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:4px;font-size:14px;line-height:1.7;color:#27344f}'
+  '.sl-line li{display:inline-flex;align-items:center}'
+  '.sl-line li:not(:last-child)::after{content:"";display:inline-block;width:9px;height:1.5px;margin:0 6px;background:#b9c7de}'
+  '.ent-areabox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;align-items:stretch;margin-top:24px;max-width:none!important;background:#fff;border:1px solid #dbe5f4;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -40px rgba(11,31,75,.45)}'
   '.ent-areabox .am-fig{margin:0;border:0;border-radius:0;position:relative;background:#fdfcfa}'
   '.amap{display:block;width:100%;height:auto}.am-sea{fill:#e4eefc}'
   '.am-bay{font-family:var(--latin,Georgia,serif);font-style:italic;font-size:22px;fill:#7d9bd0;letter-spacing:.06em}'
@@ -121,7 +149,7 @@ ENT_CSS = ('<style>'
   '.ent-where .d{font-family:var(--mincho,serif);font-size:21px;font-weight:600;line-height:1.5;color:var(--navy,#0b1f4b);align-self:start}'
   '.ent .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px}'
   '.ent .btn svg{transition:transform .2s}.ent .btn:hover svg{transform:translateX(4px)}'
-  '@media(max-width:900px){.ent-mark,.ent-mark-c{display:none}.phero .lead{max-width:none}.ent-areabox{grid-template-columns:1fr}.ent-where{border-right:0;border-bottom:1px solid #dbe5f4;padding:10px 24px}}@media(max-width:640px){.amap .am-lb{display:none}.amap .am-city{font-size:38px;opacity:.9}.amap .am-city.am-mt{display:none}.amap .am-bay{font-size:34px}.amap .am-line{stroke-width:9}.amap circle.am-st{display:none}.am-key{position:static;border:0;border-top:1px solid #dbe5f4;border-radius:0;justify-content:center;padding:10px}.ent-areabox{border-radius:16px}.ent-where .d{font-size:18px}}@media(max-width:760px){.ent-list{grid-template-columns:1fr}}'
+  '@media(max-width:900px){.ent-mark,.ent-mark-c{display:none}.phero .lead{max-width:none}.ent-areabox{grid-template-columns:1fr}.sl,.area-cities{grid-template-columns:1fr}.ent-where{border-right:0;border-bottom:1px solid #dbe5f4;padding:10px 24px}}@media(max-width:640px){.amap .am-lb{display:none}.amap .am-city{font-size:38px;opacity:.9}.amap .am-city.am-mt{display:none}.amap .am-bay{font-size:34px}.amap .am-line{stroke-width:9}.amap circle.am-st{display:none}.am-key{position:static;border:0;border-top:1px solid #dbe5f4;border-radius:0;justify-content:center;padding:10px}.ent-areabox{border-radius:16px}.sl-col{padding:20px 18px 6px}.ent-where .d{font-size:18px}}@media(max-width:760px){.ent-list{grid-template-columns:1fr}}'
   '@media(prefers-reduced-motion:reduce){.ent-ic,.ent .btn svg{transition:none}}'
   '</style>')
 
@@ -162,7 +190,9 @@ def build(p):
   <div class="wrap ent">
     <h2>{p.get('h2', '指導する内容')}</h2>
     <ul class="ent-list">{items}</ul>
+    <h2 class="ent-h2a">対応エリア</h2>
     {AREA}
+    {_stations()}
     <a class="btn btn-or" href="/#{p['plan']}">料金・お申し込みはプランへ{svg('arrow', 18)}</a>
   </div>
 </section>"""
