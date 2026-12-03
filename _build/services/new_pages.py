@@ -18,7 +18,32 @@ _UNUSED_TRIAL = ('<ol class="sv-flow rise"><li><b>ヒアリング（10分）</b>
               '<p class="muted">初回60分は無料です（対面の場合は交通費のみご負担いただきます）</p>')
 NOT_COVERED = '日本の学校の英語以外の教科（国語・算数・数学・理科・社会など）は指導対象外です'
 
-AREA = '<p class="ent-area">対面授業：神戸・芦屋・西宮・大阪　／　オンライン：全国・海外</p>'
+
+ICON = {
+ 'aa': '<path d="M2.5 18 7 6l4.5 12"/><path d="M4.2 13.8h5.6"/><circle cx="17" cy="14.6" r="3.4"/><path d="M20.4 11.2V18"/>',
+ 'wave': '<path d="M3 10.5v3M6.5 8v8M10 5v14M13.5 8v8M17 10v4M20.5 11.2v1.6"/>',
+ 'pencil': '<path d="M4 20l1.1-4.2L15.6 5.3a2 2 0 0 1 2.8 0l.3.3a2 2 0 0 1 0 2.8L8.2 18.9z"/><path d="M13.8 7.1l3.1 3.1"/><path d="M13 20.5h7"/>',
+ 'book': '<path d="M3 5.6c3-1.1 6-.9 9 1.2 3-2.1 6-2.3 9-1.2v13c-3-1.1-6-.9-9 1.2-3-2.1-6-2.3-9-1.2z"/><path d="M12 6.8v13"/>',
+ 'clip': '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.8 12.6l2.2 2.2 4.2-4.4"/>',
+ 'chat': '<path d="M4 6.5h9a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H8l-3.5 3v-3H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z"/><path d="M15 9.5h5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-.5v3L16 18h-3"/>',
+ 'people': '<circle cx="8" cy="8" r="2.8"/><circle cx="16.5" cy="9" r="2.3"/><path d="M3 19.5c.5-3.2 2.4-5 5-5s4.5 1.8 5 5"/><path d="M13.6 19.5c.4-2.6 1.6-4 3.1-4 1.6 0 2.8 1.4 3.3 4"/>',
+ 'reply': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10.5h6M9 13.5h4"/>',
+ 'letter': '<rect x="3" y="5.5" width="18" height="13.5" rx="2"/><path d="M3.6 6.6l8.4 6.2 8.4-6.2"/>',
+ 'steps': '<path d="M3.5 20.5h4.5v-4.5h4.5v-4.5h4.5V7"/><path d="M17 7V2.8l3.6 1.6L17 6"/>',
+ 'cal': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/>',
+ 'school': '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><circle cx="12" cy="10.5" r="1.6"/>',
+ 'pin': '<path d="M12 21s-6.2-5.6-6.2-10.4a6.2 6.2 0 1 1 12.4 0C18.2 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.2"/>',
+ 'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+
+
+def svg(name, size=24, cls=''):
+    c = f' class="{cls}"' if cls else ''
+    return (f'<svg{c} viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg>')
+
+
+AREA = '<p class="ent-area">' + svg('pin', 18) + '<span>対面授業：神戸・芦屋・西宮・大阪　／　オンライン：全国・海外</span></p>'
 
 PAGES = [
  dict(plan='plan-kikoku', slug='english', color='#8a5a2b', tint='#f6efe7', crumb='英語指導・英会話',
@@ -26,32 +51,50 @@ PAGES = [
   h1='英語指導・英会話',
   desc='神戸・芦屋・西宮・大阪で、小学生から高校生までの英語指導・英会話を行う家庭教師。英語と日本語の両方を母語とするバイリンガル講師が、フォニックス・発音・スペリングから、学校の英語の授業や定期テスト、英会話まで、マンツーマンで指導します。日本の学校に通うお子さまも対象。英語以外の教科は扱っていません。オンライン対応',
   lead='神戸・芦屋・西宮・大阪で、小学生から高校生までの英語指導・英会話を行う家庭教師です。英語と日本語の両方を母語とするバイリンガル講師が、マンツーマンで指導します。日本の学校に通うお子さま、帰国子女やインター生など、英語を伸ばしたいお子さまが対象です。指導は英語のみで、英語以外の教科は扱っておりません',
-  items=[('フォニックス','文字と音のつながり'),('発音','口や舌の動かし方、アクセント、イントネーション'),('スペリング・語彙','音とつづりの規則、使える語彙'),
-         ('リーディング・ライティング','英語の本の読解、エッセイ・作文'),('学校の英語の授業・定期テスト','教科書に沿った学習と復習'),('英会話・ディスカッション・プレゼンテーション','英語で考えを伝える練習')],
+  hero='chat', items=[('フォニックス','文字と音のつながり','aa'),('発音','口や舌の動かし方、アクセント、イントネーション','wave'),('スペリング・語彙','音とつづりの規則、使える語彙','pencil'),
+         ('リーディング・ライティング','英語の本の読解、エッセイ・作文','book'),('学校の英語の授業・定期テスト','教科書に沿った学習と復習','clip'),('英会話・ディスカッション・プレゼンテーション','英語で考えを伝える練習','chat')],
   card=('小学生〜高校生','英語指導・英会話','フォニックス・発音から学校の英語授業まで。60分¥10,000〜')),
  dict(plan='plan-admissions', slug='international-school-admissions', color='#8a5a2b', tint='#f6efe7', crumb='インター受験対策',
   title='インター受験対策｜英語面接の練習・アプリケーションレター｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
   h1='インター受験対策',
   desc='神戸・芦屋・西宮・大阪で、インターナショナルスクールの受験対策を行う家庭教師。インターナショナルスクール出身のバイリンガル講師が、お子さまの英語面接の練習と、保護者の方が提出するアプリケーションレターの準備をサポートします。オンライン対応',
   lead='神戸・芦屋・西宮・大阪で、インターナショナルスクールの受験対策を行う家庭教師です。インターナショナルスクール出身のバイリンガル講師が、お子さまの英語面接の練習と、保護者の方が提出するアプリケーションレターの準備をサポートします',
-  items=[('英語面接の練習','自己紹介や好きなこと、学校生活についての受け答え'),('受け答えの英語','質問の聞き取りと、短く分かりやすい答え方'),
-         ('アプリケーションレター','構成と英語の表現'),('入学に向けた英語の準備','現在の英語力の確認と、取り組む内容')],
+  hero='school', items=[('英語面接の練習','自己紹介や好きなこと、学校生活についての受け答え','people'),('受け答えの英語','質問の聞き取りと、短く分かりやすい答え方','reply'),
+         ('アプリケーションレター','構成と英語の表現','letter'),('入学に向けた英語の準備','現在の英語力の確認と、取り組む内容','steps')],
   card=('保護者・お子さま','インター受験対策','英語面接の練習とアプリケーションレター。60分¥15,000')),
  dict(plan='plan-admissions-consult', slug='admissions-consultation', color='#0f6b70', tint='#e9f4f3', crumb='インター受験相談', h2='ご相談いただける内容',
   title='インター受験相談｜保護者の方向け・出願準備と面接の相談｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
   h1='インター受験相談',
   desc='インターナショナルスクールへの入学を検討している保護者の方向けの個別相談。インターナショナルスクール出身の講師が、出願準備の進め方や面接・アプリケーションレターへの備え、入学後の英語学習についてご相談に応じます。神戸・芦屋・西宮・大阪・オンライン',
   lead='インターナショナルスクールへの入学を検討している保護者の方向けの個別相談です。インターナショナルスクール出身の講師が、神戸・芦屋・西宮・大阪での対面、またはオンラインでご相談に応じます',
-  items=[('出願準備の進め方','スケジュールと、ご家庭で準備しておくこと'),('面接への備え','お子さまの面接・保護者面接'),
-         ('アプリケーションレター','書く内容の整理'),('入学後の学習','英語と日々の学習の準備')],
+  hero='reply', items=[('出願準備の進め方','スケジュールと、ご家庭で準備しておくこと','cal'),('面接への備え','お子さまの面接・保護者面接','people'),
+         ('アプリケーションレター','書く内容の整理','letter'),('入学後の学習','英語と日々の学習の準備','book')],
   card=('保護者の方','インター受験相談','出願準備・面接・アプリケーションレター。60分¥5,000')),
 ]
 
-ENT_CSS = ('<style>.ent>*{max-width:760px}.ent h2{margin:44px 0 0;font-size:19px;font-weight:600}'
-           '.ent-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule,#d8e0ee)}'
-           '.ent-list li{padding:13px 0;border-bottom:1px solid var(--rule,#d8e0ee);font-size:15.5px;line-height:1.8}'
-           '.ent-list b{font-weight:600;margin-right:12px}.ent-list span{color:var(--soft,#5c6984);font-size:14px}'
-           '.ent-area{margin-top:26px;font-size:14px;color:var(--soft,#5c6984)}.ent .btn{margin-top:30px}</style>')
+ENT_CSS = ('<style>'
+  '.phero{position:relative;overflow:hidden}'
+  '.ent-mark{position:absolute;right:max(60px,calc((100vw - 1180px)/2 + 76px));top:50%;transform:translateY(-50%);width:128px;height:128px;color:var(--c);opacity:.55;stroke-width:1.1}'
+  '.ent-mark-c{position:absolute;right:max(20px,calc((100vw - 1180px)/2 + 30px));top:50%;transform:translateY(-50%);width:220px;height:220px;border-radius:50%;background:var(--ct);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}'
+  '.phero .lead{max-width:min(760px,calc(100% - 280px))}'
+  '.phero .wrap{position:relative;z-index:1}'
+  '.ent>*{max-width:860px}'
+  '.ent h2{display:flex;align-items:center;gap:14px;margin:4px 0 0;font-size:19px;font-weight:600}'
+  '.ent h2::before{content:"";width:28px;height:2px;background:var(--c)}'
+  '.ent-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}'
+  '.ent-list li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule,#d8e0ee)}'
+  '.ent-ic{grid-row:1/span 2;width:48px;height:48px;border-radius:50%;background:var(--ct);color:var(--c);display:grid;place-items:center;transition:transform .25s}'
+  '.ent-ic svg{width:24px;height:24px}'
+  '.ent-list li:hover .ent-ic{transform:scale(1.06)}'
+  '.ent-list b{font-weight:600;font-size:15.5px;line-height:1.55;color:var(--navy,#0b1f4b);align-self:end}'
+  '.ent-list span.d{font-size:13.5px;line-height:1.7;color:var(--soft,#5c6984);align-self:start}'
+  '.ent-area{display:flex;align-items:center;gap:10px;margin-top:30px;font-size:14px;color:var(--soft,#5c6984)}'
+  '.ent-area svg{flex:none;color:var(--c)}'
+  '.ent .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px}'
+  '.ent .btn svg{transition:transform .2s}.ent .btn:hover svg{transform:translateX(4px)}'
+  '@media(max-width:900px){.ent-mark,.ent-mark-c{display:none}.phero .lead{max-width:none}}@media(max-width:760px){.ent-list{grid-template-columns:1fr}}'
+  '@media(prefers-reduced-motion:reduce){.ent-ic,.ent .btn svg{transition:none}}'
+  '</style>')
 
 def build(p):
     s = open(TEMPLATE, encoding='utf-8').read()
@@ -76,10 +119,11 @@ def build(p):
     s = re.sub(r'<script type="application/ld\+json">.*?</script>',
                lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, indent=1) + '</script>', s, count=1, flags=re.S)
     c, t = p['color'], p['tint']
-    items = ''.join(f'<li><b>{x}</b><span>{y}</span></li>' for x, y in p['items'])
+    items = ''.join(f'<li><span class="ent-ic">{svg(k)}</span><b>{x}</b><span class="d">{y}</span></li>' for x, y, k in p['items'])
     main = f"""<main>
 {ENT_CSS}
 <section class="phero" style="--c:{c};--ct:{t}">
+  <span class="ent-mark-c" aria-hidden="true"></span>{svg(p['hero'], 230, 'ent-mark')}
   <div class="wrap">
     <div class="crumb"><a href="/">Camino</a><span>›</span><a href="/services/">サービス</a><span>›</span><span>{p['crumb']}</span></div>
     <div class="ph"><h1><small>サービス</small>{p['h1']}</h1></div>
@@ -91,7 +135,7 @@ def build(p):
     <h2>{p.get('h2', '指導する内容')}</h2>
     <ul class="ent-list">{items}</ul>
     {AREA}
-    <a class="btn btn-or" href="/#{p['plan']}">料金・お申し込みはプランへ</a>
+    <a class="btn btn-or" href="/#{p['plan']}">料金・お申し込みはプランへ{svg('arrow', 18)}</a>
   </div>
 </section>"""
     i = s.index('<main'); j = s.index('</main>')
