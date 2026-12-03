@@ -44,7 +44,7 @@ def svc(slug, title, desc, h1, small, lead, sections, faq, nxt, cta, toc_items, 
         body += C.step(n + 1, id_, h, sub) + html
     ld = [{'@type': 'Service', 'name': service_name, 'serviceType': service_name, 'provider': {'@id': BASE + '/#organization'},
            'areaServed': ['神戸市', '芦屋市', '西宮市', '大阪市', 'オンライン'], 'url': BASE + path, 'inLanguage': 'ja'}]
-    crumbs = [('サービス', '/services/')] + ([(h1 if len(h1) < 20 else service_name, path)] if slug else [])
+    crumbs = [] + ([(h1 if len(h1) < 20 else service_name, path)] if slug else [])
     if not slug:
         crumbs = [('サービス', '/services/')]
     URLS.append(page(path, title, desc, h1, small, lead, body, crumbs, faq=faq, nxt=nxt, cta=cta,
@@ -83,7 +83,7 @@ def build():
          ('授業は日本語ですか、英語ですか？', 'お子さんの理解度やご希望に合わせて、日本語と英語を切り替えながら授業を行います'),
          ('どの学年から受けられますか？', '小学1年生（G1）から高校3年生（G12）まで対応しています。英検・TOEFL・IELTSなどの資格対策は、大人の方も受講いただけます'),
          ('授業の頻度や時間は決められますか？', 'はい。週1回・週2回などの頻度や、60分・90分・120分などの時間は、ご家庭のご希望に合わせて決めます')],
-        [('/services/', 'Caminoのサービス一覧', '家庭教師・保護者の相談・資格対策', True), ('/subjects/', '科目別ガイド', 'IB・IGCSE・A Level・APの全科目', False), ('/area/kobe/', '神戸の家庭教師', '対面授業の対応エリア', False)],
+        [('/#fees', 'Caminoのプランと料金', '家庭教師・保護者の相談・資格対策', True), ('/subjects/', '科目別ガイド', 'IB・IGCSE・A Level・APの全科目', False), ('/area/kobe/', '神戸の家庭教師', '対面授業の対応エリア', False)],
         CTA_T, [('for', 'こんなご家庭に'), ('what', '授業の内容'), ('subjects', '対応科目'), ('price', '料金'), ('trial', '無料体験'), ('policy', 'お支払い・振替')],
         'インター生・帰国子女の家庭教師')
 
@@ -151,7 +151,7 @@ def build():
         [('大人でも受講できますか？', 'はい。資格対策は、大学生・社会人の方も受講いただけます'),
          ('どの試験を受けるべきか、相談できますか？', 'はい。目的（大学出願、留学、就職など）と、提出先が認めている試験を確認したうえで、受ける試験と目標スコアを一緒に整理します'),
          ('授業はオンラインでも受けられますか？', 'はい。' + ONLINE)],
-        [('/column/english/', '英検・TOEFL・IELTS・TOEICの違い', '4つの試験を比較', True), ('/services/', 'Caminoのサービス一覧', '家庭教師・保護者の相談', False)],
+        [('/column/english/', '英検・TOEFL・IELTS・TOEICの違い', '4つの試験を比較', True), ('/#fees', 'Caminoのプランと料金', '家庭教師・保護者の相談', False)],
         CTA_T, [('what', '授業の内容'), ('tests', '対応する試験'), ('price', '料金'), ('trial', '無料体験')], '英語資格試験の対策')
 
     # ---------------------------------------------------- consultation

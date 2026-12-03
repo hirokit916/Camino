@@ -143,8 +143,7 @@ def build(p):
          'isPartOf': {'@id': f'{SITE}/#website'}, 'dateModified': TODAY},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Camino', 'item': f'{SITE}/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'サービス', 'item': f'{SITE}/services/'},
-            {'@type': 'ListItem', 'position': 3, 'name': p['crumb'], 'item': url}]}]}
+            {'@type': 'ListItem', 'position': 2, 'name': p['crumb'], 'item': url}]}]}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>',
                lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, indent=1) + '</script>', s, count=1, flags=re.S)
     c, t = p['color'], p['tint']
@@ -154,7 +153,7 @@ def build(p):
 <section class="phero" style="--c:{c};--ct:{t}">
   <span class="ent-mark-c" aria-hidden="true"></span>{svg(p['hero'], 230, 'ent-mark')}
   <div class="wrap">
-    <div class="crumb"><a href="/">Camino</a><span>›</span><a href="/services/">サービス</a><span>›</span><span>{p['crumb']}</span></div>
+    <div class="crumb"><a href="/">Camino</a><span>›</span><span>{p['crumb']}</span></div>
     <div class="ph"><h1><small>サービス</small>{p['h1']}</h1></div>
     <p class="lead">{p['lead']}</p>
   </div>
@@ -202,5 +201,5 @@ def hub():
 
 for pg in PAGES:
     build(pg)
-sitemap(); hub()
+sitemap()
 print('built', len(PAGES), 'service pages')

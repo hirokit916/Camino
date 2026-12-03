@@ -304,7 +304,7 @@ def hub_all():
     for n, (nm, u, cs) in enumerate(secs):
         body += step(n + 1, u.strip('/').split('/')[-1], nm, '<a href="%s">%sの科目一覧 →</a>' % (u, nm)) + grid(cs)
     URLS.append(page(path, '科目別ガイド｜IB・IGCSE・A Level・APの家庭教師｜Camino', lead, '科目別ガイド<span class="nw">（IB・IGCSE・A Level・AP）</span>', 'インター生の科目別ガイド', lead, body,
-                     [('科目別ガイド', path)], nxt=[('/services/', 'Caminoのサービス', '家庭教師・保護者の相談・資格対策', True)],
+                     [('科目別ガイド', path)], nxt=[('/#fees', 'Caminoのプランと料金', '家庭教師・保護者の相談・資格対策', True)],
                      cta=('科目の家庭教師について、相談したい方へ', '学校の授業のサポートから試験対策まで、お子さんの状況に合わせてご提案します。初回60分は無料体験です'),
                      nav=COL_NAV, kind='svc', ld_type='CollectionPage',
                      toc_items=[(u.strip('/').split('/')[-1], nm) for nm, u, cs in secs]))

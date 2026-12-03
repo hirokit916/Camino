@@ -99,6 +99,16 @@
       "source": "/services/international-school/",
       "destination": "/#plan-tutor",
       "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#fees",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/#fees",
+      "permanent": true
     }
   ]
 }
