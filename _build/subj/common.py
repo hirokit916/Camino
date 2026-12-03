@@ -91,7 +91,7 @@ def subnav(label, items, on):
     return '<nav class="toc gnav" aria-label="%s"><div class="toc-in"><span class="gl">%s</span>%s</div></nav>' % (label, label, a)
 
 SUBJ_NAV = [('すべて', '/subjects/'), ('IB DP', '/subjects/ib/'), ('IGCSE', '/subjects/igcse/'), ('A Level', '/subjects/a-level/'), ('AP', '/subjects/ap/'), ('中学（MYP・Lower Secondary）', '/subjects/middle-school/')]
-SVC_NAV = [('すべて', '/services/'), ('インター生の家庭教師', '/services/international-school/'), ('IB', '/services/ib/'), ('IGCSE・A Level', '/services/igcse-a-level/'),
+SVC_NAV = [('すべて', '/services/'), ('IB', '/services/ib/'), ('IGCSE・A Level', '/services/igcse-a-level/'),
            ('AP', '/services/ap/'), ('英語資格', '/services/english-tests/'), ('保護者の相談', '/services/consultation/'), ('面談の同席', '/services/parent-conference/')]
 
 def facts(rows):

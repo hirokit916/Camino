@@ -91,3 +91,5 @@ python3 _build/english/build.py
   - `leaf-a.jpg` 各ページ見出し右上の葉　`leaf-b.jpg` トップの講師紹介右下の葉
 - 波の模様は `english/assets/img/silk.svg` です。
 - 祝日の一覧（`site.js` の `HOLI`）は2027年末までです。2028年分は2027年中に追加します。
+
+`/services/international-school/`（インター生・帰国子女の家庭教師）は廃止しました。旧URLは vercel.json でトップの料金（/#plan-tutor）へ転送し、各ページのリンクも /#plan-tutor に向けています。`build_services.py` を `--force` で動かすとこのページが復活するので注意してください。

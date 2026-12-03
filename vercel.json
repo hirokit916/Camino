@@ -89,6 +89,16 @@
       "source": "/column/university/ib-alevel-scores/",
       "destination": "/column/university/ib-scores-by-major/",
       "permanent": true
+    },
+    {
+      "source": "/services/international-school",
+      "destination": "/#plan-tutor",
+      "permanent": true
+    },
+    {
+      "source": "/services/international-school/",
+      "destination": "/#plan-tutor",
+      "permanent": true
     }
   ]
 }

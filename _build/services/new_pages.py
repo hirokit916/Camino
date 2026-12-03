@@ -51,11 +51,11 @@ def _route_map():
     return h[a:b].replace('<svg class="amap"', '<svg class="amap" aria-hidden="true" focusable="false"', 1)
 
 
-AREA = ('<div class="ent-areabox">' + _route_map() +
+AREA = ('<div class="ent-areabox">'
         '<ul class="ent-where">'
         '<li><span class="ent-ic">' + svg('pin') + '</span><b>対面授業</b><span class="d">神戸・芦屋・西宮・大阪</span></li>'
         '<li><span class="ent-ic">' + svg('globe') + '</span><b>オンライン</b><span class="d">全国・海外</span></li>'
-        '</ul></div>')
+        '</ul>' + _route_map() + '</div>')
 
 PAGES = [
  dict(plan='plan-kikoku', slug='english', color='#8a5a2b', tint='#f6efe7', crumb='英語指導・英会話',
@@ -100,7 +100,7 @@ ENT_CSS = ('<style>'
   '.ent-list li:hover .ent-ic{transform:scale(1.06)}'
   '.ent-list b{font-weight:600;font-size:15.5px;line-height:1.55;color:var(--navy,#0b1f4b);align-self:end}'
   '.ent-list span.d{font-size:13.5px;line-height:1.7;color:var(--soft,#5c6984);align-self:start}'
-  '.ent-areabox{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;align-items:stretch;margin-top:40px;max-width:none!important;background:#fff;border:1px solid #dbe5f4;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -40px rgba(11,31,75,.45)}'
+  '.ent-areabox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0;align-items:stretch;margin-top:40px;max-width:none!important;background:#fff;border:1px solid #dbe5f4;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -40px rgba(11,31,75,.45)}'
   '.ent-areabox .am-fig{margin:0;border:0;border-radius:0;position:relative;background:#fdfcfa}'
   '.amap{display:block;width:100%;height:auto}.am-sea{fill:#e4eefc}'
   '.am-bay{font-family:var(--latin,Georgia,serif);font-style:italic;font-size:22px;fill:#7d9bd0;letter-spacing:.06em}'
@@ -113,7 +113,7 @@ ENT_CSS = ('<style>'
   '.am-key{position:absolute;left:18px;top:16px;list-style:none;margin:0;padding:8px 12px;display:flex;gap:14px;background:rgba(253,252,250,.92);border:1px solid #dbe5f4;border-radius:12px;font-size:12.5px;color:#0b1f4b}'
   '.am-key li{display:flex;align-items:center;gap:7px}.am-key i{display:inline-block;width:22px;height:5px;border-radius:3px}'
   '.k-jr{background:#1d5bd8}.k-hk{background:#0b1f4b}.k-hs{background:#5aa0e6}'
-  '.ent-where{list-style:none;margin:0;padding:30px 34px;display:flex;flex-direction:column;justify-content:center;gap:0;background:var(--ct);border-left:1px solid #dbe5f4}'
+  '.ent-where{list-style:none;margin:0;padding:30px 34px;display:flex;flex-direction:column;justify-content:center;gap:0;background:var(--ct);border-right:1px solid #dbe5f4}'
   '.ent-where li{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center;padding:20px 0}'
   '.ent-where li+li{border-top:1px solid color-mix(in srgb,var(--c) 20%,transparent)}'
   '.ent-where .ent-ic{width:52px;height:52px;background:#fff}'
@@ -121,7 +121,7 @@ ENT_CSS = ('<style>'
   '.ent-where .d{font-family:var(--mincho,serif);font-size:21px;font-weight:600;line-height:1.5;color:var(--navy,#0b1f4b);align-self:start}'
   '.ent .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px}'
   '.ent .btn svg{transition:transform .2s}.ent .btn:hover svg{transform:translateX(4px)}'
-  '@media(max-width:900px){.ent-mark,.ent-mark-c{display:none}.phero .lead{max-width:none}.ent-areabox{grid-template-columns:1fr}.ent-where{border-left:0;border-top:1px solid #dbe5f4;padding:10px 24px}}@media(max-width:640px){.amap .am-lb{display:none}.amap .am-city{font-size:38px;opacity:.9}.amap .am-city.am-mt{display:none}.amap .am-bay{font-size:34px}.amap .am-line{stroke-width:9}.amap circle.am-st{display:none}.am-key{position:static;border:0;border-top:1px solid #dbe5f4;border-radius:0;justify-content:center;padding:10px}.ent-areabox{border-radius:16px}.ent-where .d{font-size:18px}}@media(max-width:760px){.ent-list{grid-template-columns:1fr}}'
+  '@media(max-width:900px){.ent-mark,.ent-mark-c{display:none}.phero .lead{max-width:none}.ent-areabox{grid-template-columns:1fr}.ent-where{border-right:0;border-bottom:1px solid #dbe5f4;padding:10px 24px}}@media(max-width:640px){.amap .am-lb{display:none}.amap .am-city{font-size:38px;opacity:.9}.amap .am-city.am-mt{display:none}.amap .am-bay{font-size:34px}.amap .am-line{stroke-width:9}.amap circle.am-st{display:none}.am-key{position:static;border:0;border-top:1px solid #dbe5f4;border-radius:0;justify-content:center;padding:10px}.ent-areabox{border-radius:16px}.ent-where .d{font-size:18px}}@media(max-width:760px){.ent-list{grid-template-columns:1fr}}'
   '@media(prefers-reduced-motion:reduce){.ent-ic,.ent .btn svg{transition:none}}'
   '</style>')
 

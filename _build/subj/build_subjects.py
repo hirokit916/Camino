@@ -241,7 +241,7 @@ def mid_page(d):
     faq = [('%sの家庭教師は、オンラインでも受けられますか？' % name, 'はい。神戸・芦屋・西宮・大阪は対面、それ以外の地域や海外からはオンラインで受講いただけます。初回60分は無料体験です'),
            ('中学生の授業の料金はいくらですか？', '中学生（G6〜G8）は60分¥12,000、G9以上は60分¥15,000です（税込・授業料のみ）。入会金や月額利用料はありません')]
     sib = [('/subjects/%s/%s/' % ('myp' if x['group'] == 'myp' else 'lower-secondary', x['slug']), ('MYP ' if x['group'] == 'myp' else 'Lower Secondary ') + x['ja'], x['en'], False) for x in MID if x is not d][:3]
-    nxt = [('/subjects/middle-school/', '中学の科目一覧', 'MYPとCambridge Lower Secondary', True)] + sib + [nx_curr, ('/services/international-school/', 'インター生の家庭教師', 'Caminoの指導内容と料金', False)]
+    nxt = [('/subjects/middle-school/', '中学の科目一覧', 'MYPとCambridge Lower Secondary', True)] + sib + [nx_curr, ('/#plan-tutor', 'インター生の家庭教師', 'Caminoの指導内容と料金', False)]
     URLS.append(page(path, title, desc, h1, small, lead, '\n'.join(body),
                      ([('コラム', '/column/'), ('MYP', '/ib/myp/')] if g == 'myp' else [('コラム', '/column/'), ('Cambridge', '/curriculum/cambridge/')]) + [('中学の科目別ガイド', '/subjects/middle-school/'), (d['ja'], path)],
                      faq=faq, nxt=nxt, cta=('%sの家庭教師について、相談したい方へ' % name, '日々の授業のサポートから、IGCSE・DPに向けた土台づくりまでご提案します。初回60分は無料体験です'),
@@ -285,7 +285,7 @@ def hub_mid():
     lead = ('インターの中学（G6〜G9ごろ）で学ぶ、IB MYPとCambridge Lower Secondaryの主な科目について、評価のしくみと学ぶ内容を公式資料をもとにまとめました。'
             'Caminoでは、インター生・帰国子女を対象に、中学生の家庭教師（神戸・芦屋・西宮・大阪の対面／オンライン）を行っています')
     body = step(1, 'list', '科目一覧', '中学の理科・数学・英語は、IGCSEやDPの科目の土台になります') + grid(cs)
-    nxt = [('/services/international-school/', 'インター生の家庭教師', 'Caminoの指導内容と料金', True), ('/subjects/igcse/', 'IGCSEの科目一覧', '中3〜高1で学ぶIGCSE', False), ('/ib/myp/', 'IBのMYPとは？', '8つの教科グループと評価', False)]
+    nxt = [('/#plan-tutor', 'インター生の家庭教師', 'Caminoの指導内容と料金', True), ('/subjects/igcse/', 'IGCSEの科目一覧', '中3〜高1で学ぶIGCSE', False), ('/ib/myp/', 'IBのMYPとは？', '8つの教科グループと評価', False)]
     il = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + u, 'name': b} for i, (u, t, b, d) in enumerate(cs)]}
     URLS.append(page(path, 'インター中学生の家庭教師｜MYP・Lower Secondaryの理科・数学・英語｜Camino', lead, '中学（MYP・Lower Secondary）の科目別ガイド', 'インターの中学・科目別ガイド', lead, body,
                      [('コラム', '/column/'), ('科目別ガイド', '/subjects/'), ('中学', path)], nxt=nxt, cta=('中学生の家庭教師について、相談したい方へ', '日々の授業のサポートから学習習慣づくりまで、お子さんに合わせてご提案します。初回60分は無料体験です'),
