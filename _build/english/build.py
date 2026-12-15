@@ -277,8 +277,7 @@ def stress_list():
         f'<li><p class="w" lang="en">{w}</p><p class="j">{j}</p></li>' for w, j in STRESS) + '</ul>'
 
 
-FIRMS = (f'<img src="{u("assets/img/logo-mckinsey.png")}" alt="McKinsey &amp; Company" width="512" height="160">'
-         f'<img src="{u("assets/img/logo-rolandberger.png")}" alt="Roland Berger" width="332" height="160">'
+FIRMS = (f'<img src="{u("assets/img/logo-rolandberger.png")}" alt="Roland Berger" width="332" height="160">'
          f'<img class="pwc" src="{u("assets/img/logo-pwc.png")}" alt="PwC" width="211" height="160">')
 
 FACTS = f'''<dl class="facts">
@@ -334,7 +333,7 @@ home = f'''<section class="hero">
  <img class="tb-ph" src="{u('assets/img/tutor.jpg')}" alt="講師 髙島宏樹" width="1254" height="1254" loading="lazy">
  <div>
   <h2 class="tb-name">{NAME}<span lang="en">Hiroki Takashima</span></h2>
-  <p class="bio">神戸のインターナショナルスクールで学び、国際バカロレア（IB）を取得。早稲田大学を卒業後、University College London（UCL）で修士号を取得。グローバルコンサルティングファーム（PwC、Roland Berger、McKinsey）に勤務し、英語での会議、プレゼンテーション、海外拠点との協業を経験。約10年間の家庭教師経験もあり、英語を母語とする立場と、日本語話者に指導する立場の双方からレッスンを行っています</p>
+  <p class="bio">神戸のインターナショナルスクールで学び、国際バカロレア（IB）を取得。早稲田大学を卒業後、University College London（UCL）で修士号を取得。グローバルコンサルティングファーム（PwC、Roland Berger）に勤務し、英語での会議、プレゼンテーション、海外拠点との協業を経験。約10年間の家庭教師経験もあり、英語を母語とする立場と、日本語話者に指導する立場の双方からレッスンを行っています</p>
   <div class="firms" aria-label="講師の職務経歴">{FIRMS}</div>
   <p class="sec-link"><a class="tlink" href="{u('tutor/')}">講師紹介を見る</a></p>
  </div>
@@ -455,7 +454,7 @@ tut = f'''{phead('講師紹介')}
  <div class="msg">
   <h2>経歴</h2>
   <div class="txt">
-   <p>神戸のインターナショナルスクールで学び、国際バカロレア（IB）を取得。早稲田大学を卒業後、University College London（UCL）で修士号を取得。グローバルコンサルティングファーム（PwC、Roland Berger、McKinsey）に勤務し、英語での会議、プレゼンテーション、海外拠点との協業を経験。約10年間の家庭教師経験もあり、英語を母語とする立場と、日本語話者に指導する立場の双方からレッスンを行っています</p>
+   <p>神戸のインターナショナルスクールで学び、国際バカロレア（IB）を取得。早稲田大学を卒業後、University College London（UCL）で修士号を取得。グローバルコンサルティングファーム（PwC、Roland Berger）に勤務し、英語での会議、プレゼンテーション、海外拠点との協業を経験。約10年間の家庭教師経験もあり、英語を母語とする立場と、日本語話者に指導する立場の双方からレッスンを行っています</p>
   </div>
   <h2 class="msg-h">指導について</h2>
   <div class="txt">
