@@ -88,6 +88,53 @@ PAGES = [
   hero='school', items=[('英語面接の練習','自己紹介や好きなこと、学校生活についての受け答え','people'),('受け答えの英語','質問の聞き取りと、短く分かりやすい答え方','reply'),
          ('アプリケーションレター','構成と英語の表現','letter'),('入学に向けた英語の準備','現在の英語力の確認と、取り組む内容','steps')],
   card=('保護者・お子さま','インター受験対策','英語面接の練習とアプリケーションレター。60分¥15,000')),
+ dict(plan='plan-ao', slug='ao-admissions', color='#8a5a2b', tint='#f6efe7', crumb='AO入試対策', cta2=('お問い合わせ', '/#contact'),
+  title='AO入試（総合型選抜）対策｜志望理由書・面接・小論文・プレゼン｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
+  h1='AO入試対策|（総合型選抜）',
+  desc='神戸・芦屋・西宮・大阪で、大学のAO入試（総合型選抜）の対策を行う家庭教師。アドミッションポリシーを読み解いた志望理由書・学修計画書づくり、日本語・英語の模擬面接、小論文の書き方と添削、プレゼンテーションまで、マンツーマンでサポートします。帰国子女・日本の高校生が対象。オンラインにも対応',
+  lead='神戸・芦屋・西宮・大阪で、大学のAO入試（総合型選抜）の対策を行う家庭教師です。帰国子女の方、日本の高校に通う方のどちらも対象です。外資系コンサルティングファームで身につけた、考えを論理的に組み立てて伝える方法をもとに、志望理由書・面接・小論文・プレゼンテーションをマンツーマンで指導します',
+  hero='pencil',
+  pre=('AO入試（総合型選抜）で評価されるもの',
+       '総合型選抜は、詳細な書類審査と時間をかけた丁寧な面接などを組み合わせて、志願者の能力・適性や学ぶ意欲、目的意識を総合的に評価する入試です。出願書類に加えて、小論文・面接・プレゼンテーションなど、大学が行う評価方法を少なくとも一つ使うことになっています',
+       [('出願書類', [('調査書', '高校が作成する、成績や活動の記録', False),
+                       ('志望理由書', 'その大学・学部で学びたい理由（大学入学希望理由書）', True),
+                       ('学修計画書', '入学後に何をどう学ぶかの計画', True),
+                       ('活動報告書', '高校での活動と、その成果', False),
+                       ('資格・検定試験の成績', '英検・TOEFLなどの成績', False)]),
+        ('大学が行う選考', [('面接', '個人面接・グループ面接', True),
+                            ('口頭試問', '志望分野の知識や考えを、口頭で問われる', True),
+                            ('小論文・エッセイ', '試験当日に書くもの、事前に提出するもの', True),
+                            ('プレゼンテーション', 'テーマについて発表し、質問に答える', True),
+                            ('集団討論・ディベート', '複数の受験者で話し合う', False),
+                            ('教科・科目のテスト', '大学独自のテストや、大学入学共通テスト', False),
+                            ('実技', '芸術・体育などの分野', False)])],
+       '出典：文部科学省「大学入学者選抜実施要項」をもとに作成。選考の内容は大学・学部によって異なります',
+       'https://www.mext.go.jp/a_menu/koutou/senbatsu/1346785.htm'),
+  sched=('AO入試（総合型選抜）のスケジュールと英語の基準',
+         '総合型選抜の出願は9月1日以降、合格発表は11月1日以降と定められています（文部科学省「大学入学者選抜実施要項」）。英語の力を活かせる総合型選抜や公募制の推薦入試では、多くの大学で9月から出願が始まります。TOEFL iBTは2026年1月21日の受験分からスコアの表示が1〜6に変わったため、多くの大学が旧スコア（0〜120）と新スコアの両方で基準を示しています。「／」の左が旧スコア、右が新スコアです',
+         [('関東・東北の私立大学', [
+             ('慶應義塾大学','総合政策・環境情報学部 AO入試（夏秋AO）','9月上旬〜','最低点なし','https://www.keio.ac.jp/ja/admissions/faculty/examinations/ao-sfc-pem/'),
+             ('早稲田大学','国際教養学部 AO入試 国内選考','9月上旬〜','最低点なし（スコアの提出は必須）','https://www.waseda.jp/fire/sils/applicants/data/'),
+             ('国際基督教大学','総合型選抜','9月上旬〜','大学HPに開示なし','https://www.icu.ac.jp/admissions/undergraduate/exam/'),
+             ('青山学院大学','文学部英米文学科 自己推薦','9月中旬〜','68点以上／3.5以上','https://www.aoyama.ac.jp/wp-content/uploads/2026/07/ad_2027_literature_english_20260709_Ka2F7.pdf'),
+             ('立教大学','異文化コミュニケーション学部 自由選抜入試','9月中旬〜','大学HPに開示なし','https://www.rikkyo.ac.jp/admissions/faq/admissions2.html'),
+             ('明治大学','国際日本学部 自己推薦','9月下旬〜','72点以上／4以上','https://www.meiji.ac.jp/exam/reference/6t5h7p00000burkr-att/tp9_youkou_27.pdf'),
+             ('法政大学','グローバル教養学部 自己推薦（S基準／A基準）','9月上旬／10月上旬〜中旬','S基準 90点以上／A基準 最低点なし','https://www.hosei.ac.jp/gis/info/article-20260610185547/'),
+             ('上智大学','総合グローバル学部 推薦入学試験（公募制）','11月上旬〜','大学HPに開示なし','https://adm.sophia.ac.jp/jpn/gakubu_tokubetsu_ad/koubo/')]),
+          ('関西・九州の私立大学', [
+             ('関西学院大学','探究評価型入試（文系学部）','9月上旬〜','42点以上（CEFR B1）または評定3.5以上','https://www.kwansei.ac.jp/admissions/assets/2027_inquiry_assessment_guidelines.pdf'),
+             ('立命館大学','グローバル教養学部（10月選考／12月選考）','9月中旬〜／11月中旬〜','81点以上／4.0以上（技能別の基準あり）','https://admission.ritsumei.ac.jp/media/2026/03/26/2027overview.pdf'),
+             ('同志社大学','グローバル・コミュニケーション学部 推薦選抜','11月上旬〜','大学HPに開示なし','https://www.doshisha.ac.jp/files/nyugk/page/00-ALL_2027.pdf'),
+             ('立命館アジア太平洋大学','総合型選抜（第1回〜第4回）','9月上旬〜12月上旬','大学HPに開示なし','https://admissions.apu.ac.jp/admissions/how_to_apply/?lang=ja')]),
+          ('国公立大学', [
+             ('国際教養大学','総合選抜型入試 I','9月中旬〜','61点以上','https://admission.aiu.ac.jp/ug/comp_april/'),
+             ('東北大学','AO入試 II期／III期（III期は共通テスト後）','10月下旬〜／1月中旬〜','最低点なし（英語資格は評価の対象）','https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2025/12/r8ao2.pdf')])],
+         '出願時期の出典：ベネッセ海外進学・留学ラボ「『得意な英語』を活かして国内グローバル大の総合型選抜（AO入試）を受験するには？」（2026年2月時点の情報）。TOEFL iBTの基準は各大学の募集要項・公式サイト（2026年12月確認）で、各基準のリンク先が出典です。「大学HPに開示なし」は、大学の公式サイトで数値の基準を確認できなかったものです。日程や基準は年度によって変わるため、必ず各大学の最新の募集要項でご確認ください',
+         'https://www.benesse-glc.com/lab/blog/jyouhou230401'),
+  items=[('志望理由書・学修計画書','アドミッションポリシー（大学が求める学生像）を読み、自分の経験・関心・将来の目標とのつながりを整理して、「なぜこの大学か」を論理的に組み立てて文章にします','letter'),
+         ('面接・口頭試問','志望理由書をもとにした想定質問で模擬面接を行い、答えの組み立て方と話し方をフィードバック。志望分野の知識や考えを、自分の言葉で説明する練習も行います。英語面接にも対応','people'),
+         ('小論文','主張と根拠を筋道立てて組み立てる書き方、書く前の構成メモ、志望校の出題形式に合わせた練習と添削・書き直し','pencil'),
+         ('プレゼンテーション','伝えたいことを一つに絞った構成、スライドの作り方、時間内に話す練習と質疑応答','steps')]),
  dict(plan='plan-admissions-consult', slug='admissions-consultation', color='#0f6b70', tint='#e9f4f3', crumb='インター受験相談', h2='ご相談内容', cta2=('お問い合わせ', '/#contact'),
   title='インター受験相談｜保護者の方向け・出願準備と面接の相談｜神戸・芦屋・西宮・大阪・オンライン｜Camino',
   h1='インター受験相談',
@@ -152,7 +199,7 @@ PAGES = [
 
 NAV_GROUPS = [
  ('インター生', [('IB', 'ib'), ('IGCSE・A Level', 'igcse-a-level'), ('AP', 'ap'), ('英語資格', 'english-tests')]),
- ('帰国子女・日本の一般校生', [('英語指導・英会話', 'english'), ('インター受験対策', 'international-school-admissions'), ('英語資格', 'english-tests')]),
+ ('帰国子女・日本の一般校生', [('英語指導・英会話', 'english'), ('インター受験対策', 'international-school-admissions'), ('AO入試対策', 'ao-admissions'), ('英語資格', 'english-tests')]),
  ('保護者の方', [('保護者の相談', 'consultation'), ('インター受験相談', 'admissions-consultation'), ('面談の同席', 'parent-conference')]),
 ]
 
@@ -197,6 +244,24 @@ ENT_CSS = ('<style>'
   '.ent>*{max-width:860px}'
   '.ent h2{display:flex;align-items:center;gap:14px;margin:4px 0 0;font-size:19px;font-weight:600}'
   '.ent h2::before{content:"";width:28px;height:2px;background:var(--c)}'
+  '.ent-p{margin:18px 0 0;font-size:15.5px;line-height:2;color:var(--ink,#27344f)}'
+  '.ent-ev{list-style:none;margin:10px 0 0;padding:0;max-width:none!important}'
+  '.ent-ev li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule,#d8e0ee);color:var(--soft,#5c6984)}'
+  '.ent-ev li b{font-weight:600;font-size:15px}'
+  '.ent-ev li .d{font-size:14px;line-height:1.7}'
+  '.ent-ev li.on{color:var(--navy,#0b1f4b)}.ent-ev li.on b{color:var(--c)}'
+  '.ent-ok{font-size:12.5px;font-weight:600;color:var(--c);background:var(--ct);border-radius:999px;padding:4px 12px;white-space:nowrap}'
+  '.ent-sc{list-style:none;margin:10px 0 0;padding:0;max-width:none!important}'
+  '.ent-sc li{display:grid;grid-template-columns:150px minmax(0,1fr) 150px 220px;column-gap:24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule,#d8e0ee);color:var(--navy,#0b1f4b)}'
+  '.ent-sc li b{font-weight:600;font-size:15px}.ent-sc li .d{font-size:14px;line-height:1.7;color:var(--soft,#5c6984)}'
+  '.ent-sc li .t{font-size:14px;font-weight:600;color:var(--c);text-align:right;font-variant-numeric:tabular-nums}'
+  '.ent-sc li .e{font-size:13.5px;line-height:1.6;color:var(--navy,#0b1f4b);text-decoration:none;border-bottom:1px dotted var(--rule,#b9c7de);justify-self:start}'
+  '.ent-sc li .e small{display:none}.ent-sc li .e.na{color:var(--soft,#5c6984);border-bottom:0}.ent-sc li .e:hover{color:var(--c)}'
+  '.ent-sc li.hd{padding:0 0 8px;font-size:12px;color:var(--soft,#5c6984);border-bottom:1px solid var(--navy,#0b1f4b)}'
+  '.ent-sc li.hd span:nth-child(3){text-align:right}'
+  '@media(max-width:900px){.ent-sc li{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}.ent-sc li .d{grid-column:1/-1;grid-row:2}.ent-sc li .e{grid-column:1/-1;grid-row:3}.ent-sc li .e small{display:inline;margin-right:8px;color:var(--soft,#5c6984)}.ent-sc li.hd{display:none}}'
+  '.ent-src{margin:14px 0 0;font-size:12.5px;line-height:1.7}.ent-src a{color:var(--soft,#5c6984)}'
+  '@media(max-width:640px){.ent-ev li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.ent-ev li .d{grid-column:1/-1;grid-row:2}}'
   '.ent-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}'
   '.ent-list li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule,#d8e0ee)}'
   '.ent-ic{grid-row:1/span 2;width:48px;height:48px;border-radius:50%;background:var(--ct);color:var(--c);display:grid;place-items:center;transition:transform .25s}'
@@ -258,6 +323,40 @@ ENT_CSS = ('<style>'
   '@media(prefers-reduced-motion:reduce){.ent-ic,.ent-cta .btn svg{transition:none}}'
   '</style>')
 
+def pre_html(p):
+    """Optional section before 指導内容: what the exam evaluates, with Camino's part marked."""
+    if not p.get('pre'):
+        return ''
+    h2, text, groups, src, url = p['pre']
+    out = f'<h2>{h2}</h2><p class="ent-p">{text}</p>'
+    for g, rows in groups:
+        out += f'<h3 class="ent-sh">{g}</h3><ul class="ent-ev">'
+        for name, d, ok in rows:
+            tag = '<span class="ent-ok">Caminoで対策</span>' if ok else ''
+            out += f'<li{" class=\"on\"" if ok else ""}><b>{name}</b><span class="d">{d}</span>{tag}</li>'
+        out += '</ul>'
+    out += f'<p class="ent-src"><a href="{url}" target="_blank" rel="noopener">{src}</a></p>'
+    return out
+
+
+def sched_html(p):
+    """Optional schedule section: application periods by university."""
+    if not p.get('sched'):
+        return ''
+    h2, text, groups, src, url = p['sched']
+    out = f'<h2 class="ent-h2s">{h2}</h2><p class="ent-p">{text}</p>'
+    for g, rows in groups:
+        out += f'<h3 class="ent-sh">{g}</h3><ul class="ent-sc">'
+        out += '<li class="hd" aria-hidden="true"><span>大学</span><span>入試</span><span>出願時期</span><span>TOEFL iBT の基準</span></li>' if g == groups[0][0] else ''
+        out += ''.join(f'<li><b>{u}</b><span class="d">{n}</span><span class="t">{t}</span>'
+                       + (f'<span class="e na"><small>TOEFL iBT</small>{e}</span></li>' if '開示なし' in e else
+                          f'<a class="e" href="{eu}" target="_blank" rel="noopener"><small>TOEFL iBT</small>{e}</a></li>')
+                       for u, n, t, e, eu in rows)
+        out += '</ul>'
+    out += f'<p class="ent-src"><a href="{url}" target="_blank" rel="noopener">{src}</a></p>'
+    return out
+
+
 def build(p):
     s = open(TEMPLATE, encoding='utf-8').read()
     url = f'{SITE}/services/{p["slug"]}/'
@@ -303,7 +402,9 @@ def build(p):
 </section>
 <section class="sec first" style="--c:{c};--ct:{t}">
   <div class="wrap ent">
-    <h2>{p.get('h2', '指導内容')}</h2>
+    {pre_html(p)}
+    {sched_html(p)}
+    <h2{' class="ent-h2s"' if p.get('pre') else ''}>{p.get('h2', '指導内容')}</h2>
     <ul class="ent-list">{items}</ul>
     {subj}
     <h2 class="ent-h2a">対応エリア</h2>
